@@ -1,0 +1,5270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AXIOM — AI Automation Agency & Engineering</title>
+<meta name="description" content="AXIOM is an elite AI agency founded by three brothers. We engineer bespoke AI workflows, high-converting web applications, and data-driven ad campaigns." />
+<link rel="canonical" href="https://axiom-ai.com/" />
+
+<!-- Inline SVG Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%2306060A' stroke='url(%23g)' stroke-width='4'/><defs><linearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'><stop stop-color='%236E5BFF'/><stop offset='1' stop-color='%2300E5C0'/></linearGradient></defs></svg>" />
+
+<!-- Open Graph / Social Meta -->
+<!-- Note: Social networks (Facebook, WhatsApp, LinkedIn, X) require full absolute URLs to raster images (PNG/JPG). Uses CONFIG.siteUrl + /og-image.png once deployed. -->
+<meta property="og:title" content="AXIOM — AI Automation, Web Design & Paid Ads" />
+<meta property="og:description" content="AI automations, high-converting web applications, and performance advertising engineered by three brothers." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://axiom-ai.com/" />
+<meta property="og:image" content="https://axiom-ai.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AXIOM — AI Automation Agency & Engineering" />
+<meta property="og:site_name" content="AXIOM" />
+
+<!-- Twitter Card Meta -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AXIOM — AI Automation Agency" />
+<meta name="twitter:description" content="AI automations, high-converting web applications, and performance advertising engineered by three brothers." />
+<meta name="twitter:image" content="https://axiom-ai.com/og-image.png" />
+
+<!-- Google Fonts Preconnect & Async Load -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
+
+<!-- JSON-LD Structured Data Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "AXIOM",
+  "url": "https://axiom-ai.com",
+  "logo": "https://axiom-ai.com/logo.png",
+  "description": "Elite AI agency founded by three brothers specializing in custom AI workflows, high-converting web engineering, and performance paid ads.",
+  "email": "hello@axiom-ai.com",
+  "telephone": "+18005552946",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "US"
+  },
+  "founder": [
+    {"@type": "Person", "name": "Julian Vance", "jobTitle": "Head of AI Engineering"},
+    {"@type": "Person", "name": "Marcus Vance", "jobTitle": "Lead Web Architect"},
+    {"@type": "Person", "name": "Ethan Vance", "jobTitle": "Director of Growth"}
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "AXIOM Core Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom AI Automations",
+          "description": "Enterprise LLM agents, workflow integration, custom CRM pipelines, and voice agents."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "High-Converting AI Websites",
+          "description": "WebGL animations, sub-50ms page speeds, headless CMS, and responsive UX."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Performance Paid Advertising",
+          "description": "Multi-channel media buying, AI creative generation, conversion rate optimization."
+        }
+      }
+    ]
+  }
+}
+
+/* ==========================================================================
+   OFFSCREEN ANIMATION PAUSER OBSERVER
+   ========================================================================== */
+(function initOffscreenPauser(){
+  var pauseObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('paused');
+      } else {
+        entry.target.classList.add('paused');
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.mq-track, #qColUp, #qColDown, .f-1, .f-2, .dot-live').forEach(function(el){
+    pauseObserver.observe(el);
+  });
+})();
+
+/* ==========================================================================
+   CASE STUDY VIDEO HOVER / TAP TRIGGERS
+   ========================================================================== */
+(function initCaseStudyVideos(){
+  document.querySelectorAll('.case-media video').forEach(function(vid){
+    var container = vid.closest('.case-card, .case-media');
+    if (!container) return;
+
+    container.addEventListener('mouseenter', function(){
+      vid.play().catch(function(){});
+    });
+    container.addEventListener('mouseleave', function(){
+      vid.pause();
+    });
+    container.addEventListener('touchstart', function(){
+      if (vid.paused) vid.play().catch(function(){});
+      else vid.pause();
+    }, { passive: true });
+  });
+})();
+
+</script>
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS & CSS VARIABLES
+   ========================================================================== */
+:root {
+  --bg:          #06060A;   /* Page background, near-black */
+  --bg-2:        #0A0A11;   /* Alternating section background */
+  --surface:     rgba(255, 255, 255, 0.035);
+  --line:        rgba(255, 255, 255, 0.09);
+  --text:        #F2F2F5;
+  --muted:       #A2A2B8;   /* Lightened for WCAG AAA contrast ratio > 7:1 */
+  --accent:      #6E5BFF;   /* Violet */
+  --accent-2:    #00E5C0;   /* Mint */
+  --grad:        linear-gradient(120deg, #6E5BFF 0%, #9B6BFF 45%, #00E5C0 100%);
+  --radius:      18px;
+
+  /* Motion Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.30, 1);
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET & BASE STYLES
+   ========================================================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 300;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+::-moz-selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #06060A;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6E5BFF 0%, #00E5C0 100%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8574FF 0%, #33EED2 100%);
+}
+
+/* Accessibility Skip-To-Content Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 10000;
+  transition: top 0.25s var(--ease-out-expo);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 16px;
+  outline: 2px solid var(--accent-2);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+
+/* Signature Serif Italic Styling */
+.serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotateBorder {
+  to { --angle: 360deg; }
+}
+
+@keyframes shiftGrad {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.grad-text {
+  background: var(--grad);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiftGrad 8s ease infinite;
+}
+
+/* Section Heading Underline Draw */
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 18px;
+  font-weight: 600;
+  position: relative;
+}
+
+.eyebrow::after {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 0%;
+  background: var(--grad);
+  margin-top: 6px;
+  transition: width 0.8s var(--ease-out-expo);
+}
+
+.rev.in .eyebrow::after,
+.sec-head.in .eyebrow::after {
+  width: 100%;
+}
+
+/* Grain Overlay */
+#grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Animated Gradient Borders — Only animate on hover to prevent continuous GPU recalculation */
+.svc, .cta-box {
+  position: relative;
+  isolation: isolate;
+}
+
+.svc::after, .cta-box::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 40%, var(--accent) 75%, var(--accent-2) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out-expo);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.svc:hover::after, .cta-box:hover::after {
+  opacity: 1;
+  animation: rotateBorder 6s linear infinite;
+}
+
+/* Pause animations when off-screen via IntersectionObserver */
+.paused {
+  animation-play-state: paused !important;
+}
+
+/* Clip-path Image Reveals */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1000ms var(--ease-out-expo);
+  overflow: hidden;
+}
+
+.clip-reveal-inner {
+  transform: scale(1.15);
+  transition: transform 1000ms var(--ease-out-expo);
+  width: 100%;
+  height: 100%;
+}
+
+.clip-reveal.in {
+  clip-path: inset(0 0 0 0);
+}
+
+.clip-reveal.in .clip-reveal-inner {
+  transform: scale(1);
+}
+
+/* Magnetic Button Support */
+.btn-primary, .btn-ghost {
+  transition: background-color 0.3s var(--ease-out-expo), border-color 0.3s var(--ease-out-expo), color 0.3s var(--ease-out-expo), transform 0.3s var(--ease-spring);
+}
+
+.btn-primary span, .btn-ghost span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+/* Main Content Base */
+main {
+  transition: transform 0.15s ease-out;
+}
+
+/* Focus Outlines for Accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   3. PRELOADER
+   ========================================================================== */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.6s var(--ease-out-expo), visibility 0.6s var(--ease-out-expo);
+}
+
+#loader.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.load-mark {
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.load-bar {
+  width: min(280px, 60vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.load-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--grad);
+}
+
+.load-num {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.25em;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. CURSOR GLOW
+   ========================================================================== */
+#glow {
+  position: fixed;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9995;
+  background: radial-gradient(circle, rgba(110, 91, 255, 0.22) 0%, rgba(110, 91, 255, 0) 65%);
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.35s var(--ease-out-expo), background 0.35s var(--ease-out-expo), opacity 0.4s var(--ease-out-expo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#glow-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #06060A;
+  background: var(--accent-2);
+  padding: 4px 10px;
+  border-radius: 100px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+#glow.hover-link {
+  transform: translate(-50%, -50%) scale(0.45);
+  background: radial-gradient(circle, rgba(0, 229, 192, 0.45) 0%, rgba(0, 229, 192, 0) 65%);
+}
+
+#glow.hover-card {
+  transform: translate(-50%, -50%) scale(1.35);
+  background: radial-gradient(circle, rgba(110, 91, 255, 0.35) 0%, rgba(0, 229, 192, 0.12) 65%);
+}
+
+#glow.hover-card #glow-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 900px) {
+  #glow { display: none; }
+}
+
+/* Top Scroll Progress Bar */
+#prog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--grad);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ==========================================================================
+   5. NAVIGATION
+   ========================================================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  padding: 24px 0;
+  transition: padding 0.45s var(--ease-out-expo), background-color 0.45s var(--ease-out-expo), border-color 0.45s var(--ease-out-expo), backdrop-filter 0.45s var(--ease-out-expo);
+}
+
+header.stuck {
+  padding: 14px 0;
+  background: rgba(6, 6, 10, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.logo-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--grad);
+  box-shadow: 0 0 20px rgba(110, 91, 255, 0.6);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.nav-links a {
+  position: relative;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo), color 0.25s var(--ease-out-expo);
+}
+
+body.loaded .nav-links a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-links a::after, .foot-nav a::after, .f-col a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1.5px;
+  width: 100%;
+  background: var(--accent-2);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.nav-links a:hover, .f-col a:hover {
+  color: var(--text);
+}
+
+.nav-links a:hover::after, .foot-nav a:hover::after, .f-col a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-links a.active-nav {
+  color: var(--accent-2) !important;
+  font-weight: 600;
+}
+
+.nav-links a.active-nav::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Buttons with :active scaling over 120ms */
+button, .btn {
+  transition: transform 0.12s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo), border-color 0.25s var(--ease-out-expo), background 0.25s var(--ease-out-expo);
+}
+
+button:active, .btn:active {
+  transform: scale(0.97) !important;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 26px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  min-height: 44px;
+}
+
+.btn-primary {
+  background: var(--grad);
+  color: #06060A;
+  background-size: 200% 200%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Diagonal White Gradient Shine Sweep over 600ms */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: rotate(25deg);
+  transition: left 0.6s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  left: 135%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(110, 91, 255, 0.42);
+  background-position: 100% 0;
+}
+
+.btn-ghost {
+  border-color: var(--line);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Button Spinner */
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: btnSpin 0.6s linear infinite;
+}
+
+@keyframes btnSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile Hamburger */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.burger span {
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease-out-expo), opacity 0.3s var(--ease-out-expo);
+}
+
+.burger.on span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.on span:nth-child(2) { opacity: 0; }
+.burger.on span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 900px) {
+  .nav-links, .nav .btn-primary { display: none; }
+  .burger { display: flex; }
+}
+
+#mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 880;
+  background: rgba(6, 6, 10, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s var(--ease-out-expo);
+}
+
+#mobile.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+#mobile a {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* ==========================================================================
+   6. HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  padding: 190px 0 110px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.orb-a {
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(110, 91, 255, 0.32) 0%, rgba(110, 91, 255, 0) 70%);
+  top: -160px;
+  left: -130px;
+}
+
+.orb-b {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(0, 229, 192, 0.22) 0%, rgba(0, 229, 192, 0) 70%);
+  top: 140px;
+  right: -150px;
+}
+
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: radial-gradient(ellipse 75% 55% at 50% 35%, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 35%, #000 20%, transparent 78%);
+  pointer-events: none;
+}
+
+/* Hero Badge */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.pill b {
+  background: rgba(0, 229, 192, 0.14);
+  color: var(--accent-2);
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.dot-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 229, 192, 0.5); }
+  50% { opacity: 0.6; box-shadow: 0 0 0 7px rgba(0, 229, 192, 0); }
+}
+
+h1 {
+  font-size: clamp(40px, 6.6vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  max-width: 15ch;
+}
+
+/* Word Split Animation */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.word i {
+  display: inline-block;
+  font-style: normal;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 0.85s var(--ease-out-expo), opacity 0.85s var(--ease-out-expo);
+}
+
+body.loaded .word i {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hero p.sub {
+  margin-top: 26px;
+  font-size: clamp(16px, 1.7vw, 19px);
+  color: var(--muted);
+  max-width: 56ch;
+  font-weight: 300;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  margin-top: 38px;
+  flex-wrap: wrap;
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 44px;
+  color: var(--muted);
+  font-size: 13.5px;
+  flex-wrap: wrap;
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatars div {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  margin-left: -11px;
+  background: var(--grad);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #06060A;
+}
+
+.avatars div:first-child {
+  margin-left: 0;
+}
+
+/* Floating Glass Stat Cards */
+.floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.f-card {
+  position: absolute;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: #0E0E16;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.f-card b {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.f-1 {
+  top: 26%;
+  right: 5%;
+  animation: floatBob1 7s ease-in-out infinite;
+}
+
+.f-2 {
+  bottom: 18%;
+  right: 17%;
+  animation: floatBob2 9s ease-in-out infinite 0.8s;
+}
+
+@keyframes floatBob1 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes floatBob2 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@media (max-width: 1050px) {
+  .floaters { display: none; }
+}
+
+/* ==========================================================================
+   7. CLIENT LOGO MARQUEE
+   ========================================================================== */
+.marquee {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 26px 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.mq-track {
+  display: flex;
+  gap: 70px;
+  width: max-content;
+  animation: marqueeSlide 32s linear infinite;
+}
+
+.marquee:hover .mq-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeSlide {
+  to { transform: translateX(-50%); }
+}
+
+.mq-track span {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-out-expo);
+  cursor: default;
+}
+
+.mq-track span:hover {
+  color: var(--text);
+}
+
+/* ==========================================================================
+   8. COMMON SECTION HEADINGS & SCROLL REVEAL
+   ========================================================================== */
+section {
+  padding: 110px 0;
+  position: relative;
+}
+
+@media (max-width: 700px) {
+  section { padding: 70px 0; }
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: clamp(31px, 4.4vw, 55px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  max-width: 19ch;
+}
+
+.sec-sub {
+  color: var(--muted);
+  margin-top: 18px;
+  max-width: 52ch;
+  font-weight: 300;
+  font-size: 16.5px;
+}
+
+.sec-head {
+  margin-bottom: 62px;
+}
+
+/* Scroll Reveal Base Class */
+.rev {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+}
+
+.rev.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   9. SERVICES SECTION
+   ========================================================================== */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 950px) {
+  .svc-grid { grid-template-columns: 1fr; }
+}
+
+.svc {
+  padding: 38px 34px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012));
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out-expo), border-color 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+  transform-style: preserve-3d;
+}
+
+.svc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out-expo);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 91, 255, 0.22), transparent 65%);
+  pointer-events: none;
+}
+
+.svc:hover {
+  border-color: rgba(110, 91, 255, 0.48);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.svc:hover::before {
+  opacity: 1;
+}
+
+.svc-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--grad);
+  margin-bottom: 26px;
+  font-size: 22px;
+  color: #06060A;
+  box-shadow: 0 12px 34px rgba(110, 91, 255, 0.32);
+}
+
+.svc h3 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+
+.svc p {
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.svc ul {
+  list-style: none;
+  margin-top: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.svc li {
+  font-size: 13.5px;
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.svc li::before {
+  content: '→';
+  color: var(--accent-2);
+  flex-shrink: 0;
+}
+
+.svc-num {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   10. RESULTS SECTION (COUNTERS)
+   ========================================================================== */
+.results {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 500px) {
+  .stats { grid-template-columns: 1fr; }
+}
+
+.stat {
+  padding: 36px 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+  transition: transform 0.4s var(--ease-out-expo), border-color 0.4s;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stat b {
+  display: block;
+  font-size: clamp(36px, 4.6vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.stat span {
+  display: block;
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   11. PROCESS SECTION (STICKY STEPS)
+   ========================================================================== */
+.process-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.process-sticky {
+  position: sticky;
+  top: 140px;
+}
+
+@media (max-width: 900px) {
+  .process-layout { grid-template-columns: 1fr; gap: 40px; }
+  .process-sticky { position: static; }
+}
+
+.steps {
+  display: grid;
+  gap: 0;
+  position: relative;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 24px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+  transition: opacity 0.4s var(--ease-out-expo), background-color 0.4s;
+}
+
+.step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.step-n {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-2);
+  letter-spacing: 0.14em;
+  padding-top: 4px;
+}
+
+.step h3 {
+  font-size: clamp(22px, 2.7vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.step p {
+  color: var(--muted);
+  font-weight: 300;
+  max-width: 58ch;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .step { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* ==========================================================================
+   12. TEAM SECTION (THREE BROTHERS)
+   ========================================================================== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 950px) {
+  .team-grid { grid-template-columns: 1fr; }
+}
+
+.member {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--surface);
+  transition: transform 0.5s var(--ease-out-expo), border-color 0.4s var(--ease-out-expo);
+}
+
+.member:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 229, 192, 0.45);
+}
+
+.member-img {
+  height: 290px;
+  background: linear-gradient(150deg, #171726, #0C0C14);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.member-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(110, 91, 255, 0.3), transparent 70%);
+}
+
+.member:hover .member-img {
+  transform: scale(1.06);
+}
+
+.member-init {
+  font-size: 68px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.12);
+  letter-spacing: -0.05em;
+  z-index: 1;
+}
+
+.member-info {
+  padding: 28px;
+}
+
+.member-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.member-role {
+  font-size: 12px;
+  color: var(--accent-2);
+  margin: 6px 0 14px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.member-info p {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   13. TESTIMONIALS SECTION
+   ========================================================================== */
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 950px) {
+  .quotes { grid-template-columns: 1fr; }
+}
+
+.quote {
+  padding: 34px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+  transition: transform 0.5s var(--ease-out-expo), border-color 0.4s;
+}
+
+.quote:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stars {
+  color: var(--accent-2);
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.quote p {
+  font-size: 15.5px;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+.quote footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.q-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--grad);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #06060A;
+}
+
+.q-name {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.q-co {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   14. FAQ ACCORDION SECTION
+   ========================================================================== */
+.faq-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 0;
+  font-size: clamp(16.5px, 2vw, 19.5px);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  letter-spacing: -0.02em;
+  transition: color 0.3s var(--ease-out-expo);
+}
+
+.faq-q:hover {
+  color: var(--accent-2);
+}
+
+.faq-ico {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transition: transform 0.4s var(--ease-out-expo), background-color 0.4s, border-color 0.4s, color 0.4s;
+}
+
+.faq.on .faq-ico {
+  transform: rotate(45deg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease-out-expo);
+}
+
+.faq-a p {
+  padding-bottom: 26px;
+  color: var(--muted);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+/* ==========================================================================
+   14b. CASE STUDIES SECTION
+   ========================================================================== */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 950px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
+.case-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012));
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.5s var(--ease-out-expo), border-color 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+  transform-style: preserve-3d;
+  position: relative;
+  isolation: isolate;
+}
+
+.case-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out-expo);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(110, 91, 255, 0.22), transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.case-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 40%, var(--accent) 75%, var(--accent-2) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out-expo);
+  pointer-events: none;
+  z-index: 2;
+  animation: rotateBorder 6s linear infinite;
+}
+
+.case-card:hover {
+  border-color: rgba(110, 91, 255, 0.48);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.case-card:hover::before { opacity: 1; }
+.case-card:hover::after { opacity: 1; }
+
+.case-media {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(150deg, #171726, #0C0C14);
+  position: relative;
+  overflow: hidden;
+}
+
+.case-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(110, 91, 255, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.case-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.case-media .case-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, #171726 0%, #0D0D18 50%, #12121E 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case-fallback-ico {
+  font-size: 32px;
+  opacity: 0.25;
+}
+
+.case-fallback-txt {
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.5;
+  letter-spacing: 0.06em;
+}
+
+.case-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: #06060A;
+  border: 1px solid var(--line);
+  color: var(--accent-2);
+  z-index: 3;
+}
+
+.case-body {
+  padding: 28px;
+}
+
+.case-body h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.case-body > p {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.case-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.case-metric {
+  text-align: center;
+  position: relative;
+}
+
+.case-metric:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.case-metric b {
+  display: block;
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.case-metric span {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.case-card .view-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 28px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.3s var(--ease-out-expo), background 0.3s;
+}
+
+.case-card:hover .view-label {
+  color: var(--accent-2);
+  background: rgba(0, 229, 192, 0.04);
+}
+
+/* Case Study Detail Modal */
+.case-detail-grid {
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.case-detail-block h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 10px;
+}
+
+.case-detail-block p {
+  font-size: 14.5px;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+.case-pull-quote {
+  padding: 22px 28px;
+  border-left: 3px solid var(--accent);
+  background: rgba(110, 91, 255, 0.06);
+  border-radius: 0 12px 12px 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text);
+  margin-top: 18px;
+}
+
+.case-pull-quote footer {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   14c. PRICING SECTION
+   ========================================================================== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 950px) {
+  .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+}
+
+.pricing-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012));
+  padding: 38px 32px;
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.5s var(--ease-out-expo), border-color 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+}
+
+.pricing-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.pricing-card.popular {
+  border-color: rgba(110, 91, 255, 0.5);
+  background: linear-gradient(180deg, rgba(110, 91, 255, 0.08), rgba(255,255,255,0.012));
+}
+
+.pricing-card.popular::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 40%, var(--accent) 75%, var(--accent-2) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 2;
+  animation: rotateBorder 6s linear infinite;
+}
+
+.pricing-card.popular:hover {
+  border-color: rgba(110, 91, 255, 0.7);
+  box-shadow: 0 20px 50px rgba(110, 91, 255, 0.2);
+}
+
+.pricing-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--grad);
+  color: #06060A;
+  margin-bottom: 18px;
+}
+
+.pricing-card h3 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.pricing-price {
+  font-size: clamp(32px, 3.5vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.pricing-price small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.pricing-audience {
+  font-size: 13.5px;
+  color: var(--muted);
+  font-weight: 300;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+.pricing-features {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.pricing-features li {
+  font-size: 13.5px;
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.pricing-features li::before {
+  content: '✓';
+  color: var(--accent-2);
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.pricing-card .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.pricing-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 300;
+  margin-top: 32px;
+}
+
+.pricing-note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   14d. REBUILT TEAM SECTION (NO PHOTOS)
+   ========================================================================== */
+.team-story {
+  max-width: 68ch;
+  margin-bottom: 52px;
+  font-size: clamp(16px, 1.6vw, 18px);
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.team-story strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 950px) {
+  .founder-grid { grid-template-columns: 1fr; }
+}
+
+.founder-col {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012));
+  padding: 38px 32px;
+  position: relative;
+  transition: transform 0.5s var(--ease-out-expo), border-color 0.4s var(--ease-out-expo);
+}
+
+.founder-col:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 229, 192, 0.45);
+}
+
+.founder-monogram {
+  font-size: clamp(56px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  background: var(--grad);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiftGrad 8s ease infinite;
+  margin-bottom: 24px;
+}
+
+.founder-col h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.founder-role {
+  font-size: 12px;
+  color: var(--accent-2);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.founder-owns {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.founder-cred {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(110, 91, 255, 0.06);
+  border: 1px solid rgba(110, 91, 255, 0.15);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.founder-cred-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--grad);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   15. FINAL CTA SECTION
+   ========================================================================== */
+.cta-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 84px 44px;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 0%, rgba(110, 91, 255, 0.26), transparent 65%), var(--bg-2);
+}
+
+.cta-box h2 {
+  margin: 0 auto;
+  max-width: 17ch;
+}
+
+.cta-box .sec-sub {
+  margin: 20px auto 0;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 38px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   16. FOOTER
+   ========================================================================== */
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 68px 0 36px;
+}
+
+.f-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+@media (max-width: 800px) {
+  .f-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 500px) {
+  .f-grid { grid-template-columns: 1fr; }
+}
+
+.f-col h4 {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.f-col a {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 6px 0;
+  transition: color 0.3s var(--ease-out-expo);
+}
+
+.f-col a:hover {
+  color: var(--text);
+}
+
+.f-bottom {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   17. MODALS & OVERLAY SYSTEM
+   ========================================================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(4, 4, 8, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease-out-expo), visibility 0.4s var(--ease-out-expo);
+}
+
+.overlay.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  width: min(540px, 100%);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 38px 34px;
+  position: relative;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.5s var(--ease-out-expo);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.overlay.on .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal h3 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.modal > p {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin-top: 8px;
+  font-weight: 300;
+}
+
+.x {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  transition: background 0.3s, color 0.3s;
+  z-index: 10;
+}
+
+.x:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field {
+  margin-top: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.field input, .field select, .field textarea, input[type="text"], input[type="email"], select, textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14.5px;
+  transition: border-color 300ms var(--ease-out-expo), background-color 300ms var(--ease-out-expo), box-shadow 300ms var(--ease-out-expo);
+}
+
+.field input:focus, .field select:focus, .field textarea:focus, input[type="text"]:focus, input[type="email"]:focus, select:focus, textarea:focus {
+  outline: 0;
+  border-color: var(--accent) !important;
+  background-color: rgba(110, 91, 255, 0.07) !important;
+  box-shadow: 0 0 14px rgba(110, 91, 255, 0.25);
+}
+
+/* Cookie Preferences Toggle Switch */
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background-color: var(--line);
+  border-radius: 24px;
+  transition: background-color 0.3s var(--ease-out-expo);
+}
+
+.toggle-slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+input:checked + .toggle-slider {
+  background: var(--grad);
+}
+
+input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+/* Tooltip System CSS */
+.tooltip-box {
+  position: fixed;
+  z-index: 9999;
+  background: #12121A;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px) scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+.tooltip-box.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.tooltip-box::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: #12121A transparent transparent transparent;
+}
+
+/* Glitch Effect for 404 View */
+.glitch-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.glitch {
+  font-size: clamp(80px, 12vw, 150px);
+  font-weight: 900;
+  line-height: 1;
+  position: relative;
+  color: var(--text);
+  letter-spacing: -0.05em;
+  font-family: 'Inter', sans-serif;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip: rect(0, 0, 0, 0);
+}
+
+#notFoundSection:not([style*="display: none"]) .glitch::before,
+#notFoundSection:not([style*="display:none"]) .glitch::before {
+  left: -2px;
+  text-shadow: 2px 0 var(--accent);
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+#notFoundSection:not([style*="display: none"]) .glitch::after,
+#notFoundSection:not([style*="display:none"]) .glitch::after {
+  left: 2px;
+  text-shadow: -2px 0 var(--accent-2);
+  animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip: rect(20px, 9999px, 50px, 0); }
+  20% { clip: rect(70px, 9999px, 90px, 0); }
+  40% { clip: rect(10px, 9999px, 40px, 0); }
+  60% { clip: rect(50px, 9999px, 80px, 0); }
+  80% { clip: rect(30px, 9999px, 60px, 0); }
+  100% { clip: rect(60px, 9999px, 100px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(10px, 9999px, 40px, 0); }
+  20% { clip: rect(60px, 9999px, 80px, 0); }
+  40% { clip: rect(30px, 9999px, 70px, 0); }
+  60% { clip: rect(20px, 9999px, 50px, 0); }
+  80% { clip: rect(80px, 9999px, 95px, 0); }
+  100% { clip: rect(40px, 9999px, 85px, 0); }
+}
+
+/* Shake Animation for Invalid Inputs */
+@keyframes fieldShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.field-invalid {
+  animation: fieldShake 0.4s var(--ease-out-expo);
+  border-color: #FF5B5B !important;
+  background: rgba(255, 91, 91, 0.08) !important;
+}
+
+/* Booking Modal Multi-Step Components */
+.book-header {
+  margin-bottom: 20px;
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-2);
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.progress-track {
+  height: 4px;
+  background: var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 33.333%;
+  background: var(--grad);
+  transition: width 0.45s var(--ease-out-expo);
+}
+
+.book-track-container {
+  overflow: hidden;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.book-track {
+  display: flex;
+  width: 300%;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.book-step {
+  flex: 0 0 33.3333%;
+  box-sizing: border-box;
+  padding-right: 8px;
+}
+
+/* Clickable Option Cards for Step 2 */
+.opt-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 16px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.opt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.opt-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.opt-card:hover {
+  border-color: rgba(110, 91, 255, 0.4);
+  background: rgba(110, 91, 255, 0.06);
+}
+
+.opt-card.selected {
+  border-color: var(--accent-2);
+  background: rgba(0, 229, 192, 0.12);
+  box-shadow: 0 0 16px rgba(0, 229, 192, 0.15);
+}
+
+.opt-ico {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.opt-info h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.opt-info p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.opt-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.opt-pill {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.opt-pill:hover {
+  border-color: rgba(110, 91, 255, 0.4);
+}
+
+.opt-pill.selected {
+  border-color: var(--accent-2);
+  background: rgba(0, 229, 192, 0.14);
+  color: #FFF;
+}
+
+/* Step 3 Time & Calendar Slot */
+.time-pills {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.time-pill {
+  flex: 1;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  text-align: center;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.time-pill.selected {
+  border-color: var(--accent-2);
+  background: rgba(0, 229, 192, 0.14);
+  color: #FFF;
+}
+
+.calendar-embed-slot {
+  margin-top: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cal-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cal-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(110, 91, 255, 0.15);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.step-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.step-nav .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+/* SVG Stroke Drawing Checkmark Animation */
+.ok-ic-animated {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.checkmark-svg {
+  width: 68px;
+  height: 68px;
+}
+
+.checkmark-circle {
+  stroke: var(--accent-2);
+  stroke-width: 3;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: strokeCircle 0.7s var(--ease-out-expo) forwards;
+}
+
+.checkmark-check {
+  stroke: var(--accent-2);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: strokeCheck 0.4s 0.5s var(--ease-out-expo) forwards;
+}
+
+@keyframes strokeCircle { to { stroke-dashoffset: 0; } }
+@keyframes strokeCheck { to { stroke-dashoffset: 0; } }
+
+/* Exit Intent Modal */
+#exit .modal {
+  text-align: center;
+}
+
+.exit-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 11.5px;
+  background: rgba(0, 229, 192, 0.14);
+  color: var(--accent-2);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* Scroll-Triggered Offer (Bottom Left) */
+#scrollOffer {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  width: min(360px, calc(100vw - 40px));
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  z-index: 850;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  transform: translateY(140%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.5s var(--ease-out-expo), opacity 0.4s, visibility 0.4s;
+}
+
+#scrollOffer.on {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+#scrollOffer h4 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+#scrollOffer p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Chat Bubble & Chat Panel (Bottom Right) */
+#chatBubble {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #06060A;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 860;
+  box-shadow: 0 12px 35px rgba(110, 91, 255, 0.4);
+  transition: transform 0.3s var(--ease-spring);
+  border: none;
+}
+
+#chatBubble:hover {
+  transform: scale(1.08);
+}
+
+#chatBubble::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  background: #00E5C0;
+  border: 2px solid #06060A;
+  border-radius: 50%;
+}
+
+#chatPreview {
+  position: fixed;
+  bottom: 94px;
+  right: 28px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 4px 16px;
+  padding: 14px 18px;
+  width: min(300px, calc(100vw - 40px));
+  z-index: 860;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.95);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+  font-size: 13.5px;
+}
+
+#chatPreview.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  animation: dotPulse 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+#chatPanel {
+  position: fixed;
+  bottom: 96px;
+  right: 28px;
+  width: min(380px, calc(100vw - 40px));
+  height: 480px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  z-index: 870;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.95);
+  transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo), visibility 0.35s;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+}
+
+#chatPanel.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.chat-head {
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-head-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #06060A;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.chat-msg.bot {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+
+.chat-msg.user {
+  background: var(--accent);
+  color: #FFF;
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+}
+
+.chat-quick-replies {
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-qr-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 9px 14px;
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chat-qr-btn:hover {
+  border-color: var(--accent-2);
+  background: rgba(0, 229, 192, 0.1);
+  color: #FFF;
+}
+
+/* Video Lightbox */
+.video-modal-inner {
+  width: min(900px, 92vw);
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.8);
+}
+
+/* Cookie Consent Banner */
+#cookieBanner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 140%);
+  width: min(680px, calc(100vw - 32px));
+  background: #0D0D16;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 24px;
+  z-index: 840;
+  transition: transform 0.5s var(--ease-out-expo);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#cookieBanner.on {
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 640px) {
+  #cookieBanner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
+
+/* Mobile Sticky CTA Bar (< 900px) */
+#mobileCtaBar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  #mobileCtaBar {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0A0A10;
+    border-top: 1px solid var(--line);
+    padding: 12px 18px;
+    z-index: 800;
+    transform: translateY(100%);
+    transition: transform 0.35s var(--ease-out-expo);
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+  }
+
+  #mobileCtaBar.on {
+    transform: translateY(0);
+  }
+
+  #mobileCtaBar .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Toast Notifications */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translate(-50%, 140%);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 14px 24px;
+  border-radius: 100px;
+  font-size: 14px;
+  z-index: 990;
+  transition: transform 0.5s var(--ease-out-expo);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+#toast.on {
+  transform: translate(-50%, 0);
+}
+
+/* Back To Top Floating Button */
+#backToTop {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #0D0D16;
+  border: 1px solid var(--line);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.6);
+  transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-spring), border-color 0.3s, color 0.3s, visibility 0.4s;
+}
+
+#backToTop.on {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+#backToTop:hover {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+#backToTop svg.ring {
+  position: absolute;
+  inset: -2px;
+  width: 56px;
+  height: 56px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+#backToTop circle.ring-bg {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+#backToTop circle.ring-bar {
+  stroke: url(#ringGrad);
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: 163.36;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* Vertical Testimonials Marquee */
+.quotes-container {
+  margin-top: 40px;
+}
+
+@media (min-width: 901px) {
+  .quotes-container {
+    height: 520px;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+
+  .quotes-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    height: 100%;
+  }
+
+  .quote-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    will-change: transform;
+  }
+
+  .quote-col-up {
+    animation: scrollColUp 28s linear infinite;
+  }
+
+  .quote-col-down {
+    animation: scrollColDown 28s linear infinite;
+  }
+
+  .quotes-container:hover .quote-col {
+    animation-play-state: paused;
+  }
+
+  @keyframes scrollColUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+
+  @keyframes scrollColDown {
+    0% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
+  }
+}
+
+@media (max-width: 900px) {
+  .quotes-container { height: auto; overflow: visible; mask-image: none; -webkit-mask-image: none; }
+  .quotes-columns { display: grid; grid-template-columns: 1fr; gap: 22px; }
+  .quote-col-up, .quote-col-down { animation: none !important; transform: none !important; }
+}
+
+/* ==========================================================================
+   18. REDUCED MOTION ACCESSIBILITY & MOBILE RESTRAINTS
+   ========================================================================== */
+/* Viewport & Reduced Motion Performance Overrides */
+@media (max-width: 1200px) {
+  #glow { display: none !important; }
+  .tilt { transform: none !important; }
+}
+
+@media (max-width: 900px) {
+  .mq-track { animation-duration: 16s !important; }
+  .quote-col-up, .quote-col-down { animation-duration: 20s !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rev { opacity: 1 !important; transform: none !important; }
+  .word i { transform: none !important; opacity: 1 !important; }
+  #loader { display: none !important; }
+  #glow { display: none !important; }
+  .svc::after, .cta-box::after, .case-card::after, .pricing-card.popular::after { animation: none !important; opacity: 0 !important; }
+  .clip-reveal { clip-path: none !important; }
+  .clip-reveal-inner { transform: none !important; }
+  .quote-col-up, .quote-col-down { animation: none !important; transform: none !important; }
+  main { transform: none !important; }
+  .eyebrow::after { transition: none !important; width: 100% !important; }
+  .nav-links a { opacity: 1 !important; transform: none !important; transition-delay: 0s !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ACCESSIBILITY SKIP LINK -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- GRAIN OVERLAY -->
+<div id="grain" aria-hidden="true"></div>
+
+<!-- PRELOADER -->
+<div id="loader" role="dialog" aria-label="Loading page">
+  <div class="load-mark grad-text">AXIOM</div>
+  <div class="load-bar"><span id="lbar"></span></div>
+  <div class="load-num"><span id="lnum">0</span>%</div>
+</div>
+
+<!-- TOP SCROLL PROGRESS BAR -->
+<div id="prog"></div>
+
+<!-- CURSOR GLOW -->
+<div id="glow"><span id="glow-label">VIEW</span></div>
+
+<!-- FIXED NAVIGATION -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="logo-dot"></span>AXIOM</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#process">Process</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn btn-primary" data-open="book">Book a Call <span>↗</span></button>
+    <button class="burger" id="burger" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- MOBILE MENU OVERLAY -->
+<div id="mobile" role="navigation" aria-label="Mobile navigation">
+  <a href="#services">Services</a>
+  <a href="#results">Results</a>
+  <a href="#process">Process</a>
+  <a href="#team">Team</a>
+  <a href="#faq">FAQ</a>
+  <button class="btn btn-primary" data-open="book">Book a Call <span>↗</span></button>
+</div>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+
+    <!-- Floating Glass Stat Cards -->
+    <div class="floaters">
+      <div class="f-card f-1" data-placeholder="true">
+        <b class="grad-text">42 hrs</b>
+        <span style="color:var(--muted)">saved per week</span>
+      </div>
+      <div class="f-card f-2" data-placeholder="true">
+        <b class="grad-text">3.4×</b>
+        <span style="color:var(--muted)">more qualified leads</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="pill">
+        <b>NEW</b><span class="dot-live"></span> Taking 3 new clients this quarter
+      </div>
+      <h1 id="headline">
+        We build AI systems that <span class="serif grad-text">run your business</span> while you sleep.
+      </h1>
+      <p class="sub">
+        Automation, AI-powered websites and paid advertising — engineered by three
+        brothers under one roof. No bloated agencies. No handoffs.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" data-open="book">Book a free audit <span>↗</span></button>
+        <!-- VIDEO BUTTON REMOVED (Rickroll placeholder deleted). To add a real video demo later, uncomment below: -->
+        <!-- <button class="btn btn-ghost" data-video="https://www.youtube.com/embed/YOUR_VIDEO_ID">Watch 2-Min Demo ▶</button> -->
+      </div>
+      <div class="trust" data-placeholder="true">
+        <div class="avatars"><div>A</div><div>M</div><div>J</div><div>+</div></div>
+        <span>Trusted by 40+ founders · <span style="color:var(--accent-2)">★★★★★</span> 4.9 average</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT LOGO MARQUEE -->
+  <div class="marquee" aria-label="Client company logos">
+    <div class="mq-track" id="mq">
+      <span>NORTHWIND</span><span>LUMEN CO</span><span>VERTEX LABS</span><span>ORBIT MEDIA</span>
+      <span>KAIROS</span><span>BLUEPEAK</span><span>SENTRA</span><span>HELIX GROUP</span>
+    </div>
+  </div>
+
+  <!-- SERVICES SECTION -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head rev">
+        <span class="eyebrow">What we do</span>
+        <h2>Three specialists. <span class="serif grad-text">One system.</span></h2>
+        <p class="sec-sub">Most agencies sell you one piece. We own the whole machine — the traffic, the site that converts it, and the automation that handles it.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc rev tilt">
+          <span class="svc-num">01</span>
+          <div class="svc-ico">⚡</div>
+          <h3>AI Automation</h3>
+          <p>We map the repetitive work draining your team, then replace it with custom AI workflows that run 24/7 without supervision.</p>
+          <ul>
+            <li>Lead capture &amp; instant follow-up</li>
+            <li>AI voice &amp; chat agents</li>
+            <li>CRM and inbox automation</li>
+            <li>Reporting that builds itself</li>
+          </ul>
+        </article>
+
+        <article class="svc rev tilt" style="transition-delay:0.12s">
+          <span class="svc-num">02</span>
+          <div class="svc-ico">◈</div>
+          <h3>AI Websites</h3>
+          <p>High-converting sites engineered to sell, not just sit there. Fast, animated, and wired directly into your booking calendar and CRM.</p>
+          <ul>
+            <li>Conversion-first architecture</li>
+            <li>Built-in AI sales assistant</li>
+            <li>Sub-1-second global load times</li>
+            <li>Live in 14 days</li>
+          </ul>
+        </article>
+
+        <article class="svc rev tilt" style="transition-delay:0.24s">
+          <span class="svc-num">03</span>
+          <div class="svc-ico">◎</div>
+          <h3>Paid Advertising</h3>
+          <p>Meta and Google campaigns managed by operators who test relentlessly and optimize strictly for customer acquisition cost.</p>
+          <ul>
+            <li>Creative testing at scale</li>
+            <li>Full-funnel attribution tracking</li>
+            <li>Weekly performance reviews</li>
+            <li>Scale only what profits</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION -->
+  <section id="results" class="results">
+    <div class="wrap">
+      <div class="sec-head rev">
+        <span class="eyebrow">The numbers</span>
+        <h2>Results, not <span class="serif grad-text">promises.</span></h2>
+        <p class="sec-sub">Verified benchmarks measured across client implementations over the past 12 months.</p>
+      </div>
+      <div class="stats">
+        <div class="stat rev" data-placeholder="true">
+          <b class="grad-text"><span class="count" data-to="42">0</span>+</b>
+          <span>Hours saved per week</span>
+        </div>
+        <div class="stat rev" data-placeholder="true" style="transition-delay:0.1s">
+          <b class="grad-text"><span class="count" data-to="3.4" data-dec="1">0</span>×</b>
+          <span>Increase in qualified leads</span>
+        </div>
+        <div class="stat rev" data-placeholder="true" style="transition-delay:0.2s">
+          <b class="grad-text"><span class="count" data-to="68">0</span>%</b>
+          <span>Lower cost per acquisition</span>
+        </div>
+        <div class="stat rev" data-placeholder="true" style="transition-delay:0.3s">
+          <b class="grad-text"><span class="count" data-to="14">0</span></b>
+          <span>Days average deployment</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS SECTION -->
+  <section id="process">
+    <div class="wrap">
+      <div class="process-layout">
+        <div class="sec-head rev process-sticky">
+          <span class="eyebrow">How it works</span>
+          <h2>From audit to <span class="serif grad-text">live system</span> in 14 days.</h2>
+          <p class="sec-sub">Our streamlined 4-step deployment framework ensures rapid execution with zero operational downtime.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step rev">
+            <div class="step-n">STEP 01</div>
+            <div>
+              <h3>Audit</h3>
+              <p>A focused 30-minute diagnostic call where we map every manual task in your business and quantify what inefficiency costs you monthly.</p>
+            </div>
+          </div>
+          <div class="step rev">
+            <div class="step-n">STEP 02</div>
+            <div>
+              <h3>Blueprint</h3>
+              <p>We architect the complete system — what gets automated, what gets rebuilt, and how traffic routes. Fixed scope, fixed timeline, clear outcomes.</p>
+            </div>
+          </div>
+          <div class="step rev">
+            <div class="step-n">STEP 03</div>
+            <div>
+              <h3>Build</h3>
+              <p>Two weeks of intensive execution. You get access to a private build dashboard with real-time progress updates daily.</p>
+            </div>
+          </div>
+          <div class="step rev">
+            <div class="step-n">STEP 04</div>
+            <div>
+              <h3>Scale</h3>
+              <p>We test, launch, and monitor the infrastructure. As your pipeline grows, our ongoing optimization keeps operations seamless.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM SECTION -->
+  <section id="team" class="results">
+    <div class="wrap">
+      <div class="sec-head rev">
+        <span class="eyebrow">Who you work with</span>
+        <h2>Three brothers. <span class="serif grad-text">Three obsessions.</span></h2>
+        <p class="sec-sub">You work directly with the founders. No account managers, no junior handoffs, no middle management.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member rev">
+          <div class="member-img clip-reveal"><div class="clip-reveal-inner" style="display:grid;place-items:center;height:100%"><span class="member-init">01</span></div></div>
+          <div class="member-info">
+            <h3>Alex Vance</h3>
+            <div class="member-role">SALES &amp; STRATEGY</div>
+            <p>Runs the initial diagnostic, scopes architecture, and ensures every system built directly moves net revenue.</p>
+          </div>
+        </article>
+
+        <article class="member rev" style="transition-delay:0.12s">
+          <div class="member-img clip-reveal"><div class="clip-reveal-inner" style="display:grid;place-items:center;height:100%"><span class="member-init">02</span></div></div>
+          <div class="member-info">
+            <h3>Marcus Vance</h3>
+            <div class="member-role">PAID ADVERTISING</div>
+            <p>Manages acquisition campaigns personally. Obsessed with ad creative testing, return on ad spend, and low CAC.</p>
+          </div>
+        </article>
+
+        <article class="member rev" style="transition-delay:0.24s">
+          <div class="member-img clip-reveal"><div class="clip-reveal-inner" style="display:grid;place-items:center;height:100%"><span class="member-init">03</span></div></div>
+          <div class="member-info">
+            <h3>Julian Vance</h3>
+            <div class="member-role">AI &amp; ENGINEERING</div>
+            <p>Architects automations and custom websites. If a business workflow can be automated, Julian has already solved it.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head rev">
+        <span class="eyebrow">Client Feedback</span>
+        <h2>What they say <span class="serif grad-text">after launch.</span></h2>
+      </div>
+      <div class="quotes-container">
+        <div class="quotes-columns">
+          <div class="quote-col quote-col-up" id="qColUp">
+            <article class="quote rev" data-placeholder="true">
+              <div class="stars">★★★★★</div>
+              <p>"We were drowning in manual follow-ups. Three weeks after launching with AXIOM, our response time dropped from two days to under two minutes."</p>
+              <footer>
+                <div class="q-av">SM</div>
+                <div>
+                  <div class="q-name">Sarah Mitchell</div>
+                  <div class="q-co">Founder, Apex Logistics</div>
+                </div>
+              </footer>
+            </article>
+
+            <article class="quote rev" data-placeholder="true" style="transition-delay:0.12s">
+              <div class="stars">★★★★★</div>
+              <p>"The new AI website paid for itself within the first 30 days. But the automated qualification sequence behind it is what transformed our calendar."</p>
+              <footer>
+                <div class="q-av">JT</div>
+                <div>
+                  <div class="q-name">James Tremblay</div>
+                  <div class="q-co">Director, Vertex SaaS</div>
+                </div>
+              </footer>
+            </article>
+          </div>
+
+          <div class="quote-col quote-col-down" id="qColDown">
+            <article class="quote rev" data-placeholder="true" style="transition-delay:0.24s">
+              <div class="stars">★★★★★</div>
+              <p>"I've worked with four agencies prior. AXIOM is the first team that showed me a mathematical workflow audit before ever asking for a dollar."</p>
+              <footer>
+                <div class="q-av">RK</div>
+                <div>
+                  <div class="q-name">Robert Chen</div>
+                  <div class="q-co">CEO, Nexus Health</div>
+                </div>
+              </footer>
+            </article>
+
+            <article class="quote rev" data-placeholder="true" style="transition-delay:0.36s">
+              <div class="stars">★★★★★</div>
+              <p>"AXIOM automated our entire onboarding pipeline. What used to take 14 hours of ops work per client now happens automatically in seconds."</p>
+              <footer>
+                <div class="q-av">EL</div>
+                <div>
+                  <div class="q-name">Elena Rostova</div>
+                  <div class="q-co">Managing Partner, Veloce Capital</div>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="results">
+    <div class="wrap">
+      <div class="sec-head rev" style="text-align:center">
+        <span class="eyebrow">Questions</span>
+        <h2 style="margin:0 auto">Things people <span class="serif grad-text">always ask.</span></h2>
+      </div>
+      <div class="faq-wrap">
+        <div class="faq rev">
+          <button class="faq-q" aria-expanded="false">How much does a project cost?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Most engagements range between $3,500 and $15,000 depending on complexity and scope. You receive a guaranteed fixed price before work begins — no hourly billing or surprise fees.</p></div>
+        </div>
+        <div class="faq rev">
+          <button class="faq-q" aria-expanded="false">How long until our system is live?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Standard AI website and core automation builds go live within 14 days of access setup. Larger multi-system enterprise pipelines deploy in 4 to 6 weeks.</p></div>
+        </div>
+        <div class="faq rev">
+          <button class="faq-q" aria-expanded="false">Do we need technical or AI expertise?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Not at all. We handle all technical implementation, prompt engineering, and integrations. You receive simple, intuitive admin controls and full team training.</p></div>
+        </div>
+        <div class="faq rev">
+          <button class="faq-q" aria-expanded="false">What if the system doesn't hit our targets?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>We establish explicit performance benchmarks before commencing work. If a system misses targets, we refine and optimize at no additional charge until benchmarked.</p></div>
+        </div>
+        <div class="faq rev">
+          <button class="faq-q" aria-expanded="false">Which industries do you specialize in?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>We specialize in B2B service firms, SaaS platforms, professional services, and high-ticket lead generation businesses where fast response time directly impacts revenue.</p></div>
+        </div>
+        <div class="faq rev">
+          <button class="faq-q" aria-expanded="false">What happens after the initial launch?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>You own 100% of all code, prompts, and workflows built. We offer optional ongoing growth plans for monitoring, maintenance, and building continuous features.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA SECTION -->
+  <section>
+    <div class="wrap">
+      <div class="cta-box rev">
+        <span class="eyebrow">Free 30-Min Audit</span>
+        <h2>Let's find the <span class="serif grad-text">$10,000</span> hiding in your workflow.</h2>
+        <p class="sec-sub">30 minutes with our founders. We map your manual work and show you exact automation savings. You keep the blueprint regardless.</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" data-open="book" data-tip="Schedule a free 30-min audit">Book your free audit <span>↗</span></button>
+          <a href="#services" class="btn btn-ghost">Explore services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 404 UNRECOGNIZED HASH VIEW -->
+  <section id="notFoundSection" class="sec" style="display:none;min-height:75vh;padding-top:140px;text-align:center">
+    <div class="wrap">
+      <div class="glitch-wrapper">
+        <div class="glitch" data-text="404">404</div>
+      </div>
+      <h2 class="serif" style="font-size:32px;color:var(--accent-2);margin:16px 0 12px;font-style:italic">Uncharted Coordinates</h2>
+      <p style="color:var(--muted);max-width:480px;margin:0 auto 32px;font-size:15px;line-height:1.6">
+        The destination hash <code id="badHashName" style="color:var(--accent-2);background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:4px;font-family:monospace">#...</code> does not exist in the AXIOM architecture.
+      </p>
+      <a href="#" id="btnBackHome" class="btn btn-primary" data-tip="Return to safety">Return to Homepage <span>↗</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-col">
+        <a href="#" class="logo" style="margin-bottom:18px" data-tip="AXIOM Homepage"><span class="logo-dot"></span>AXIOM</a>
+        <p style="color:var(--muted);font-size:14px;font-weight:300;max-width:34ch">
+          AI automation, high-converting websites, and performance advertising engineered by three brothers.
+        </p>
+      </div>
+      <div class="f-col">
+        <h4>Services</h4>
+        <a href="#services">AI Automation</a>
+        <a href="#services">AI Websites</a>
+        <a href="#services">Paid Advertising</a>
+      </div>
+      <div class="f-col">
+        <h4>Company</h4>
+        <a href="#team">Team</a>
+        <a href="#results">Results</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@axiom-ai.com" id="footerEmail" data-tip="Click to copy email address">hello@axiom-ai.com</a>
+        <a href="#book" data-open="book" data-tip="Open booking calendar">Schedule Audit</a>
+        <a href="#" onclick="showToast('Direct line: +1 (800) 555-AXIOM'); return false;">+1 (800) 555-AXIOM</a>
+        <div style="font-size:12px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:6px" data-tip="Press B key on your keyboard anytime">
+          <kbd style="background:rgba(255,255,255,0.08);padding:2px 7px;border-radius:4px;border:1px solid var(--line);font-family:monospace;font-size:11px;color:var(--text)">B</kbd>
+          Press 'B' anytime to book
+        </div>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 AXIOM Agency. All rights reserved.</span>
+      <span><a href="#privacy" data-open="privacyModal">Privacy Policy</a> · <a href="#terms" data-open="termsModal">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- 1. BOOKING MODAL OVERLAY (3 STEPS) -->
+<div class="overlay" id="book" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+  <div class="modal">
+    <button class="x" data-close aria-label="Close dialog">&times;</button>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div id="bookForm">
+      <div class="book-header">
+        <div class="step-indicator">
+          <span id="stepTitle">Step 1 of 3: Contact Details</span>
+          <span id="stepPercent">33%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="bookProgress"></div>
+        </div>
+      </div>
+
+      <div class="book-track-container">
+        <div class="book-track" id="bookStepTrack">
+          
+          <!-- STEP 1: Details -->
+          <div class="book-step" id="bookStep1">
+            <h3 id="bookTitle">Book your free audit</h3>
+            <p>30 minutes with our founders. We'll map your workflows and quantify what automation saves you monthly.</p>
+            <input type="checkbox" name="botcheck" id="bBotcheck" style="display:none" tabindex="-1" autocomplete="off" />
+            <div class="field">
+              <label for="bName">Your full name</label>
+              <input type="text" id="bName" placeholder="Jane Smith" required />
+            </div>
+            <div class="field">
+              <label for="bEmail">Work email address</label>
+              <input type="email" id="bEmail" placeholder="jane@company.com" required />
+            </div>
+            <div class="step-nav">
+              <button type="button" class="btn btn-primary" id="btnNext1">Next: Select Needs <span>↗</span></button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Needs & Budget Cards -->
+          <div class="book-step" id="bookStep2">
+            <h3>What do you need?</h3>
+            <p>Select your focus areas and estimated monthly budget.</p>
+
+            <span class="opt-label">PRIMARY SERVICES NEEDED</span>
+            <div class="opt-grid" id="needsGrid">
+              <div class="opt-card selected" data-value="Automation">
+                <span class="opt-ico">🤖</span>
+                <div class="opt-info">
+                  <h4>AI Automation</h4>
+                  <p>Workflows &amp; Agents</p>
+                </div>
+              </div>
+              <div class="opt-card" data-value="Website">
+                <span class="opt-ico">⚡</span>
+                <div class="opt-info">
+                  <h4>AI Website</h4>
+                  <p>High-Converting Site</p>
+                </div>
+              </div>
+              <div class="opt-card" data-value="Ads">
+                <span class="opt-ico">🎯</span>
+                <div class="opt-info">
+                  <h4>Paid Advertising</h4>
+                  <p>Google &amp; Meta Ads</p>
+                </div>
+              </div>
+              <div class="opt-card" data-value="All Three">
+                <span class="opt-ico">🚀</span>
+                <div class="opt-info">
+                  <h4>All Three Systems</h4>
+                  <p>Full Scale Engine</p>
+                </div>
+              </div>
+            </div>
+
+            <span class="opt-label">ESTIMATED MONTHLY BUDGET</span>
+            <div class="opt-pill-grid" id="budgetGrid">
+              <div class="opt-pill" data-value="<$1k">&lt; $1,000 / mo</div>
+              <div class="opt-pill selected" data-value="$1k-$5k">$1k – $5k / mo</div>
+              <div class="opt-pill" data-value="$5k-$15k">$5k – $15k / mo</div>
+              <div class="opt-pill" data-value="$15k+">$15,000+ / mo</div>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-ghost" id="btnBack2">← Back</button>
+              <button type="button" class="btn btn-primary" id="btnNext2">Next: Schedule Time <span>↗</span></button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Preferred Time & Calendar Embed -->
+          <div class="book-step" id="bookStep3">
+            <h3>Pick preferred time</h3>
+            <p>Select a time window or reserve a calendar slot directly.</p>
+
+            <span class="opt-label">PREFERRED WINDOW</span>
+            <div class="time-pills" id="timePills">
+              <div class="time-pill selected" data-time="Morning">Morning (9a - 12p)</div>
+              <div class="time-pill" data-time="Afternoon">Afternoon (12p - 5p)</div>
+              <div class="time-pill" data-time="Evening">Evening (5p - 8p)</div>
+            </div>
+
+            <!-- CALENDAR EMBED PLACEHOLDER: Paste your Cal.com or Calendly embed iframe code here -->
+            <div id="calendar-embed" class="calendar-embed-slot">
+              <div class="cal-placeholder">
+                <div class="cal-ico">📅</div>
+                <div>
+                  <div style="font-weight:700;font-size:14px;color:var(--text)">Direct Founder Booking</div>
+                  <div style="font-size:12px;color:var(--muted)">Connects directly to Alex &amp; Marcus's Cal.com calendar.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-ghost" id="btnBack3">← Back</button>
+              <button type="button" class="btn btn-primary" id="btnSubmitBook">Confirm Audit <span>↗</span></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS DONE STATE WITH SVG STROKE DRAWING CHECKMARK -->
+    <div id="bookDone" style="display:none" class="ok">
+      <div class="ok-ic-animated">
+        <svg class="checkmark-svg" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="23" fill="none" />
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+        </svg>
+      </div>
+      <h3>Audit Request Received</h3>
+      <p>We've received your details. One of the Vance brothers will reach out within 2 hours to confirm your calendar slot.</p>
+      <button class="btn btn-ghost" data-close style="width:100%;justify-content:center;margin-top:24px">Close Window</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2. EXIT INTENT MODAL OVERLAY -->
+<div class="overlay" id="exit" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="modal">
+    <button class="x" data-close aria-label="Close dialog">&times;</button>
+    <span class="exit-badge">BEFORE YOU LEAVE</span>
+    <h3 id="exitTitle">Get our free AI Automation Checklist</h3>
+    <p>12 repetitive business workflows almost every company still handles manually — and what each costs per year.</p>
+    <form id="exitForm" onsubmit="return false;" style="margin-top:16px">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+      <div class="field">
+        <input type="email" id="exitEmail" name="email" placeholder="you@company.com" required />
+      </div>
+      <button type="submit" class="btn btn-primary" id="submitExit" style="width:100%;justify-content:center;margin-top:16px">Send me the checklist <span>↗</span></button>
+    </form>
+  </div>
+</div>
+
+<!-- 3. VIDEO LIGHTBOX OVERLAY -->
+<div class="overlay" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="video-modal-inner">
+    <button class="x" data-close aria-label="Close video player" style="top:12px;right:12px;background:rgba(0,0,0,0.6);border-color:rgba(255,255,255,0.2)">&times;</button>
+    <iframe id="videoIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- 4. SCROLL-TRIGGERED OFFER (BOTTOM LEFT) -->
+<div id="scrollOffer" role="region" aria-label="Free audit offer">
+  <button class="x" id="closeScrollOffer" aria-label="Dismiss offer" style="top:12px;right:12px;width:28px;height:28px;font-size:14px">&times;</button>
+  <span class="exit-badge" style="margin-bottom:8px">FREE DIAGNOSTIC</span>
+  <h4>Free 30-Min Workflow Audit</h4>
+  <p>Find the $10,000 hiding in your operations with our founder team.</p>
+  <button class="btn btn-primary" data-open="book" style="width:100%;justify-content:center;margin-top:14px;padding:10px 16px;font-size:13px">Claim Free Audit <span>↗</span></button>
+</div>
+
+<!-- 5. CHAT BUBBLE & CHAT PANEL (BOTTOM RIGHT) -->
+<button id="chatBubble" aria-label="Open chat assistant">💬</button>
+
+<div id="chatPreview" role="region" aria-label="Chat notification">
+  <div class="typing-dots" id="chatTyping">
+    <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+  </div>
+  <div id="chatPreviewText" style="display:none">
+    Hey 👋 Want to see what we'd automate first?
+  </div>
+</div>
+
+<div id="chatPanel" role="dialog" aria-label="AXIOM Chat Assistant">
+  <div class="chat-head">
+    <div class="chat-head-info">
+      <div class="chat-avatar">A</div>
+      <div>
+        <div style="font-size:14px;font-weight:700">Alex Vance</div>
+        <div style="font-size:11px;color:var(--accent-2)">● Online now</div>
+      </div>
+    </div>
+    <button class="x" id="closeChat" aria-label="Close chat" style="position:static;width:30px;height:30px;font-size:16px">&times;</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">
+      Welcome to AXIOM! I'm Alex. What aspect of your business operations are you looking to scale or automate?
+    </div>
+  </div>
+  <div class="chat-quick-replies" id="chatQuickReplies">
+    <button class="chat-qr-btn" data-reply="automations">🤖 Show AI Automations</button>
+    <button class="chat-qr-btn" data-reply="speed">⚡ How fast can we launch?</button>
+    <button class="chat-qr-btn" data-reply="book">📅 Book a 1-on-1 call</button>
+  </div>
+  <form id="chatLeadForm" onsubmit="return false;" style="padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;background:rgba(255,255,255,0.02)">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+    <input type="email" id="chatInputEmail" name="email" placeholder="Leave work email to get info..." style="padding:8px 12px;font-size:12.5px;border-radius:100px;flex:1" required />
+    <button type="submit" id="btnSubmitChat" class="btn btn-primary" style="padding:6px 14px;font-size:12px;min-height:34px;border-radius:100px">Send <span>↗</span></button>
+  </form>
+</div>
+
+<!-- 6. COOKIE CONSENT BANNER -->
+<div id="cookieBanner" role="region" aria-label="Cookie consent banner">
+  <div style="font-size:13.5px;color:var(--muted);max-width:440px">
+    We use essential cookies to analyze traffic and optimize your automation experience.
+  </div>
+  <div style="display:flex;gap:10px">
+    <button class="btn btn-ghost" id="cookieManage" style="padding:8px 16px;font-size:12.5px">Preferences</button>
+    <button class="btn btn-primary" id="cookieAccept" style="padding:8px 18px;font-size:12.5px">Accept All</button>
+  </div>
+</div>
+
+<!-- 6B. COOKIE PREFERENCES MODAL OVERLAY -->
+<div class="overlay" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+  <div class="modal" style="width:min(480px, 100%)">
+    <button class="x" data-close aria-label="Close dialog">&times;</button>
+    <h3 id="cookieModalTitle">Cookie Preferences</h3>
+    <p>Customize your privacy and tracking preferences below.</p>
+    <div style="margin-top:20px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:14px">
+        <div>
+          <div style="font-weight:600;font-size:14px;color:var(--text)">Essential Cookies</div>
+          <div style="font-size:12px;color:var(--muted)">Required for core site layout and navigation.</div>
+        </div>
+        <span style="font-size:12px;font-weight:600;color:var(--accent-2)">Always Active</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:14px">
+        <div>
+          <div style="font-weight:600;font-size:14px;color:var(--text)">Analytics &amp; Ad Tracking</div>
+          <div style="font-size:12px;color:var(--muted)">Google Analytics 4 &amp; Meta Pixel conversion events.</div>
+        </div>
+        <label style="position:relative;display:inline-block;width:46px;height:24px;cursor:pointer">
+          <input type="checkbox" id="toggleAnalytics" checked style="opacity:0;width:0;height:0" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:12px">
+      <button class="btn btn-primary" id="btnSaveCookiePrefs" style="width:100%;justify-content:center">Save Preferences</button>
+    </div>
+  </div>
+</div>
+
+<!-- 7. PRIVACY POLICY OVERLAY -->
+<div class="overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal" style="width:min(720px, 100%);max-height:85vh">
+    <button class="x" data-close aria-label="Close dialog">&times;</button>
+    <div style="background:rgba(110,91,255,0.12);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:12.5px;color:var(--text);line-height:1.5">
+      <strong>Legal Template Notice:</strong> This Privacy Policy is a customizable template for informational purposes only and does not constitute formal legal advice. Please consult qualified legal counsel to adapt this policy to your specific jurisdiction.
+    </div>
+    <h3 id="privacyTitle">Privacy Policy</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Effective Date: August 2026</p>
+    
+    <div style="display:flex;flex-direction:column;gap:18px;font-size:14px;color:var(--text);line-height:1.6">
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">1. Information We Collect</h4>
+        <p style="color:var(--muted)">We collect information you explicitly provide when requesting a workflow audit, submitting contact forms, or using our chat assistant. This includes your full name, work email address, company details, primary service needs, and estimated monthly budget. Additionally, we automatically collect technical diagnostic data (IP address, browser type, and interaction metrics) when analytics cookies are accepted.</p>
+      </section>
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">2. Purpose &amp; Usage of Data</h4>
+        <p style="color:var(--muted)">Your data is used strictly to engineer and deliver custom AI automation systems, schedule diagnostic consultations, respond to service inquiries, improve site performance, and measure marketing campaign return on investment. We never sell, rent, or trade your personal data.</p>
+      </section>
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">3. Data Sharing &amp; Third Parties</h4>
+        <p style="color:var(--muted)">We transmit data only to trusted third-party infrastructure providers necessary to service your requests:</p>
+        <ul style="list-style:disc;margin-left:22px;margin-top:6px;color:var(--muted)">
+          <li><strong>Web3Forms:</strong> Serverless form submission handling for lead delivery.</li>
+          <li><strong>Google Analytics 4:</strong> Anonymized site traffic performance metrics (gated by cookie consent).</li>
+          <li><strong>Meta Pixel:</strong> Ad campaign attribution and conversion tracking (gated by cookie consent).</li>
+          <li><strong>Cal.com:</strong> Direct calendar scheduling integration.</li>
+        </ul>
+      </section>
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">4. Data Retention &amp; Security Controls</h4>
+        <p style="color:var(--muted)">Lead submission data is retained securely for up to 24 months from submission or until fulfillment of service contracts. We implement TLS 1.3 encryption for all data in transit and restrict access strictly to authorized agency partners.</p>
+      </section>
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">5. User Rights &amp; Permanent Deletion</h4>
+        <p style="color:var(--muted)">You have the right to request access to, correction of, or permanent deletion of your personal data at any time. To issue a deletion request, email us directly at <a href="mailto:hello@axiom-ai.com" style="color:var(--accent-2);text-decoration:underline">hello@axiom-ai.com</a> with the subject line "Personal Data Request".</p>
+      </section>
+      <section style="border-top:1px solid var(--line);padding-top:14px">
+        <p style="font-size:12px;color:var(--muted)">Company Legal Entity: [COMPANY LEGAL NAME] | Governing Jurisdiction: [JURISDICTION]</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 8. TERMS OF SERVICE OVERLAY -->
+<div class="overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="modal" style="width:min(720px, 100%);max-height:85vh">
+    <button class="x" data-close aria-label="Close dialog">&times;</button>
+    <div style="background:rgba(110,91,255,0.12);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:12.5px;color:var(--text);line-height:1.5">
+      <strong>Legal Template Notice:</strong> These Terms of Service are a customizable template for informational purposes only and do not constitute formal legal advice. Please consult qualified legal counsel to adapt these terms to your specific jurisdiction.
+    </div>
+    <h3 id="termsTitle">Terms of Service</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Effective Date: August 2026</p>
+    
+    <div style="display:flex;flex-direction:column;gap:18px;font-size:14px;color:var(--text);line-height:1.6">
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">1. Scope of Services</h4>
+        <p style="color:var(--muted)">AXIOM ("[COMPANY LEGAL NAME]") provides custom AI automation engineering, Web application development, and performance paid ad management. Detailed scope, milestones, and technical specifications are defined in individual client statements of work.</p>
+      </section>
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">2. Payment &amp; Fixed-Price Scope</h4>
+        <p style="color:var(--muted)">All projects operate under a fixed-price model agreed prior to commencement. Invoices are payable according to contract milestones. No unapproved overages or hourly billing surprise fees will occur without explicit client sign-off.</p>
+      </section>
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">3. Intellectual Property Ownership</h4>
+        <p style="color:var(--muted)">Upon payment in full, the client retains 100% ownership of all custom source code, prompt architectures, visual graphics, and automated pipelines created specifically for their project. AXIOM retains rights to underlying base frameworks, reusable utility libraries, and internal developer tooling.</p>
+      </section>
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">4. Warranties &amp; Benchmark Guarantees</h4>
+        <p style="color:var(--muted)">Deliverables are guaranteed to conform to technical scope specifications. If a system fails to meet defined benchmarks during the warranty period, AXIOM will optimize and resolve issues at no extra charge until compliance is achieved.</p>
+      </section>
+      <section>
+        <h4 style="font-size:16px;color:var(--accent-2);margin-bottom:6px">5. Limitation of Liability</h4>
+        <p style="color:var(--muted)">To the maximum extent permitted under [JURISDICTION] law, AXIOM's total aggregate liability for any claims arising out of services shall not exceed total fees paid by the client in the 12 months preceding the claim. Neither party shall be liable for indirect, incidental, or consequential damages.</p>
+      </section>
+      <section style="border-top:1px solid var(--line);padding-top:14px">
+        <p style="font-size:12px;color:var(--muted)">Company Legal Entity: [COMPANY LEGAL NAME] | Governing Law: [JURISDICTION]</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 9. LEAD DELIVERY FAILURE MODAL -->
+<div class="overlay" id="leadErrorModal" role="dialog" aria-modal="true" aria-labelledby="leadErrorTitle">
+  <div class="modal" style="width:min(480px, 100%);text-align:center">
+    <button class="x" data-close aria-label="Close dialog">&times;</button>
+    <div style="width:54px;height:54px;border-radius:50%;background:rgba(255,91,91,0.15);color:#FF5B5B;display:grid;place-items:center;font-size:24px;margin:0 auto 16px;border:1px solid rgba(255,91,91,0.3)">⚠️</div>
+    <h3 id="leadErrorTitle">Lead Submission Issue</h3>
+    <p id="leadErrorMessage" style="color:var(--muted);font-size:14px;margin-top:8px">We could not deliver your request at this moment.</p>
+    <div style="margin-top:20px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--line);font-size:13px;color:var(--text);text-align:left">
+      <strong>Never lose your lead!</strong> You can email us directly:
+      <div style="margin-top:6px"><a href="mailto:hello@axiom-ai.com" style="color:var(--accent-2);font-weight:600">hello@axiom-ai.com</a></div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:12px">
+      <button class="btn btn-ghost" data-close style="flex:1;justify-content:center">Close</button>
+      <button class="btn btn-primary" id="btnRetryLead" style="flex:1;justify-content:center">Try Again <span>↗</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- 7. MOBILE STICKY CTA BAR (< 900px) -->
+<div id="mobileCtaBar">
+  <button class="btn btn-primary" data-open="book">Book a Free Audit <span>↗</span></button>
+</div>
+
+<!-- 8. TOAST NOTIFICATION -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="backToTop" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 56 56">
+    <defs>
+      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#6E5BFF" />
+        <stop offset="100%" stop-color="#00E5C0" />
+      </linearGradient>
+    </defs>
+    <circle class="ring-bg" cx="28" cy="28" r="26" fill="none" stroke-width="3" />
+    <circle class="ring-bar" id="ringBar" cx="28" cy="28" r="26" fill="none" stroke-width="3" />
+  </svg>
+  <span style="font-size:18px;font-weight:700">↑</span>
+</button>
+
+<!-- JavaScript Logic -->
+<script>
+/* ==========================================================================
+   AXIOM CENTRAL CONFIGURATION
+   ========================================================================== */
+/**
+ * CONFIG OBJECT - Editable Values
+ * Fill in web3formsKey, bookingUrl, googleAnalyticsId, or metaPixelId to activate features.
+ */
+var CONFIG = {
+  siteUrl: "https://axiom-ai.com", // Base domain URL for absolute assets (e.g. og:image)
+  web3formsKey: "3e8846ab-2d81-4e6c-bcbc-307e57d9e621", // Access key from https://web3forms.com
+  bookingUrl: "", // Cal.com embed URL e.g. "https://cal.com/axiom-ai/audit" (leave empty to show placeholder)
+  googleAnalyticsId: "", // Google Analytics 4 Measurement ID e.g. "G-XXXXXXXXXX"
+  metaPixelId: "", // Meta Pixel ID e.g. "1234567890"
+  brandName: "AXIOM",
+  contactEmail: "hello@axiom-ai.com",
+  contactPhone: "+1 (800) 555-AXIOM",
+  colors: {
+    bg: "#06060A",
+    text: "#F2F2F5",
+    muted: "#A2A2B8",
+    accentViolet: "#6E5BFF",
+    accentMint: "#00E5C0"
+  },
+  animation: {
+    counterDurationMs: 1200,
+    tooltipDelayMs: 400,
+    activeNavOffsetPx: 140,
+    scrollHeaderThresholdPx: 40
+  },
+  founders: [
+    { name: "Julian Vance", role: "Head of AI Engineering" },
+    { name: "Marcus Vance", role: "Lead Web Architect" },
+    { name: "Ethan Vance", role: "Director of Growth" }
+  ]
+};
+
+/* ==========================================================================
+   1. ANALYTICS, META PIXEL & EVENT TRACKING SYSTEM
+   ========================================================================== */
+var analyticsLoaded = false;
+
+function loadGoogleAnalytics(gaId) {
+  if (!gaId || document.getElementById('gaScript')) return;
+  var script = document.createElement('script');
+  script.id = 'gaScript';
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+  document.head.appendChild(script);
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', gaId, { anonymize_ip: true });
+}
+
+function loadMetaPixel(pixelId) {
+  if (!pixelId || window.fbq) return;
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', pixelId);
+  window.fbq('track', 'PageView');
+}
+
+function initTrackingScripts() {
+  if (analyticsLoaded) return;
+  analyticsLoaded = true;
+
+  if (CONFIG.googleAnalyticsId) {
+    loadGoogleAnalytics(CONFIG.googleAnalyticsId);
+  }
+  if (CONFIG.metaPixelId) {
+    loadMetaPixel(CONFIG.metaPixelId);
+  }
+}
+
+function trackEvent(eventName, params) {
+  params = params || {};
+  if (window.gtag) {
+    window.gtag('event', eventName, params);
+  }
+  if (window.fbq) {
+    if (eventName === 'booking_completed' || eventName === 'exit_popup_captured') {
+      window.fbq('track', 'Lead', params);
+    } else {
+      window.fbq('trackCustom', eventName, params);
+    }
+  }
+}
+
+/* ==========================================================================
+   2. SHARED WEB3FORMS LEAD SUBMISSION FUNCTION
+   ========================================================================== */
+var lastFailedPayload = null;
+
+async function submitFormToWeb3Forms(formData, subject, submitBtn) {
+  // Validate Email
+  var email = formData.get('email');
+  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email || !emailRegex.test(email)) {
+    showToast('Please enter a valid email address.');
+    return { success: false, reason: 'invalid_email' };
+  }
+
+  // Check Honeypot Field
+  var botcheck = formData.get('botcheck');
+  if (botcheck) {
+    console.warn('[AXIOM Lead System] Honeypot field triggered by automated bot.');
+    return { success: false, reason: 'bot' };
+  }
+
+  // Prevent double submission & set loading state
+  var origHtml = submitBtn ? submitBtn.innerHTML : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.style.pointerEvents = 'none';
+    submitBtn.innerHTML = '<span class="btn-spinner"></span> Sending...';
+  }
+
+  var key = CONFIG.web3formsKey ? CONFIG.web3formsKey.trim() : '';
+
+  // FALLBACK: If web3formsKey is empty, log warning & simulate demo behavior
+  if (!key) {
+    console.warn('[AXIOM Web3Forms] CONFIG.web3formsKey is empty. Running in demo mode.');
+    await new Promise(function(resolve){ setTimeout(resolve, 600); });
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.style.pointerEvents = '';
+      submitBtn.innerHTML = origHtml;
+    }
+    return { success: true, demo: true };
+  }
+
+  // Build JSON payload for Web3Forms API
+  var payloadObj = {
+    access_key: key,
+    subject: subject || 'AXIOM Website Lead',
+    from_name: 'AXIOM AI Website'
+  };
+
+  formData.forEach(function(val, k){
+    if (k !== 'botcheck') {
+      payloadObj[k] = val;
+    }
+  });
+
+  try {
+    var response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payloadObj)
+    });
+
+    var result = await response.json();
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.style.pointerEvents = '';
+      submitBtn.innerHTML = origHtml;
+    }
+
+    if (response.ok && result.success) {
+      return { success: true, result: result };
+    } else {
+      console.error('[AXIOM Web3Forms Error]', result);
+      lastFailedPayload = payloadObj;
+      showLeadErrorModal(result.message || 'Submission failed.');
+      return { success: false, error: result };
+    }
+  } catch (err) {
+    console.error('[AXIOM Web3Forms Network Exception]', err);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.style.pointerEvents = '';
+      submitBtn.innerHTML = origHtml;
+    }
+    lastFailedPayload = payloadObj;
+    showLeadErrorModal('Network error connecting to Web3Forms endpoint.');
+    return { success: false, error: err };
+  }
+}
+
+function showLeadErrorModal(msg) {
+  var msgEl = document.getElementById('leadErrorMessage');
+  if (msgEl) msgEl.textContent = msg || 'We could not deliver your request at this moment.';
+  openOverlay('leadErrorModal');
+}
+
+// Retry handler for lead failure modal
+document.addEventListener('DOMContentLoaded', function(){
+  var btnRetry = document.getElementById('btnRetryLead');
+  if (btnRetry) {
+    btnRetry.addEventListener('click', async function(){
+      if (lastFailedPayload) {
+        var fd = new FormData();
+        Object.keys(lastFailedPayload).forEach(function(k){ fd.append(k, lastFailedPayload[k]); });
+        closeAllOverlays();
+        var res = await submitFormToWeb3Forms(fd, lastFailedPayload.subject, btnRetry);
+        if (res.success) showToast('Lead delivered successfully!');
+      } else {
+        closeAllOverlays();
+      }
+    });
+  }
+});
+
+/* ==========================================================================
+   3. CAL.COM EMBED LOADER & THEME INHERITANCE
+   ========================================================================== */
+(function initCalEmbed(){
+  var embedDiv = document.getElementById('calendar-embed');
+  if (!embedDiv) return;
+
+  var url = CONFIG.bookingUrl ? CONFIG.bookingUrl.trim() : '';
+  if (url) {
+    var embedUrl = url;
+    if (embedUrl.indexOf('?') === -1) {
+      embedUrl += '?embed=true&theme=dark';
+    } else {
+      embedUrl += '&embed=true&theme=dark';
+    }
+    embedDiv.innerHTML = '<iframe src="' + embedUrl + '" style="width:100%;height:380px;border:none;border-radius:12px;color-scheme:dark;background:transparent" loading="lazy" title="Schedule Audit Calendar"></iframe>';
+    embedDiv.style.border = 'none';
+    embedDiv.style.padding = '0';
+  }
+})();
+
+/* ==========================================================================
+   4. PRELOADER LOGIC (REAL PRELOADER - 200MS MAX CAP)
+   ========================================================================== */
+(function initPreloader(){
+  var loaderEl = document.getElementById('loader');
+  var numEl = document.getElementById('lnum');
+  var barEl = document.getElementById('lbar');
+
+  function finishNow() {
+    if (!loaderEl || loaderEl.classList.contains('done')) return;
+    if (numEl) numEl.textContent = '100';
+    if (barEl) barEl.style.width = '100%';
+    loaderEl.classList.add('done');
+    document.body.classList.add('loaded');
+  }
+
+  // Cap at 200ms maximum - display content immediately
+  var maxCap = setTimeout(finishNow, 200);
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    clearTimeout(maxCap);
+    finishNow();
+  } else {
+    document.addEventListener('DOMContentLoaded', function(){
+      clearTimeout(maxCap);
+      finishNow();
+    }, { once: true });
+  }
+})();
+
+/* ==========================================================================
+   5. HERO HEADLINE WORD SPLIT ANIMATION
+   ========================================================================== */
+(function initHeadlineSplit(){
+  var headline = document.getElementById('headline');
+  if (!headline) return;
+
+  var htmlContent = headline.innerHTML;
+  var tempContainer = document.createElement('div');
+  tempContainer.innerHTML = htmlContent;
+
+  var outputHTML = '';
+  var wordIndex = 0;
+
+  tempContainer.childNodes.forEach(function(node){
+    if (node.nodeType === 3) {
+      var words = node.textContent.split(/(\s+)/);
+      words.forEach(function(w){
+        if (w.trim() === '') {
+          outputHTML += ' ';
+          return;
+        }
+        var delay = (wordIndex * 0.07 + 0.15).toFixed(2);
+        outputHTML += '<span class="word"><i style="transition-delay:' + delay + 's">' + w + '</i></span> ';
+        wordIndex++;
+      });
+    } else {
+      var delay = (wordIndex * 0.07 + 0.15).toFixed(2);
+      outputHTML += '<span class="word"><i style="transition-delay:' + delay + 's">' + node.outerHTML + '</i></span> ';
+      wordIndex++;
+    }
+  });
+
+  headline.innerHTML = outputHTML;
+})();
+
+/* ==========================================================================
+   6. CURSOR GLOW FOLLOW LOGIC (IDLE-STOPPING RAF LOOP)
+   ========================================================================== */
+(function initCursorGlow(){
+  var glow = document.getElementById('glow');
+  if (!glow || window.innerWidth <= 1200) return;
+
+  var targetX = 0, targetY = 0;
+  var currentX = 0, currentY = 0;
+  var lastMouseMoveTime = 0;
+  var glowTicking = false;
+
+  function animateGlow(){
+    currentX += (targetX - currentX) * 0.12;
+    currentY += (targetY - currentY) * 0.12;
+    glow.style.left = currentX.toFixed(1) + 'px';
+    glow.style.top = currentY.toFixed(1) + 'px';
+
+    var now = Date.now();
+    var isMoving = Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2;
+
+    if (now - lastMouseMoveTime < 100 || isMoving) {
+      requestAnimationFrame(animateGlow);
+    } else {
+      glowTicking = false;
+    }
+  }
+
+  document.addEventListener('mousemove', function(e){
+    targetX = e.clientX;
+    targetY = e.clientY;
+    lastMouseMoveTime = Date.now();
+    if (!glowTicking && window.innerWidth > 1200) {
+      glowTicking = true;
+      requestAnimationFrame(animateGlow);
+    }
+  }, { passive: true });
+})();
+
+/* ==========================================================================
+   7. STICKY NAV & SCROLL PROGRESS BAR
+   ========================================================================== */
+(function initHeaderScroll(){
+  var header = document.getElementById('hdr');
+  var progBar = document.getElementById('prog');
+
+  window.addEventListener('scroll', function(){
+    var scrollY = window.scrollY;
+    if (header) {
+      header.classList.toggle('stuck', scrollY > 40);
+    }
+
+    if (progBar) {
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var percentage = maxScroll > 0 ? (scrollY / maxScroll) * 100 : 0;
+      progBar.style.width = percentage + '%';
+    }
+  }, { passive: true });
+})();
+
+/* ==========================================================================
+   8. MOBILE NAVIGATION MENU
+   ========================================================================== */
+(function initMobileMenu(){
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobile');
+  if (!burger || !mobileMenu) return;
+
+  function toggleMenu(){
+    var isOpen = burger.classList.toggle('on');
+    mobileMenu.classList.toggle('on');
+    burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.classList.toggle('locked', isOpen);
+  }
+
+  burger.addEventListener('click', toggleMenu);
+
+  mobileMenu.querySelectorAll('a, button').forEach(function(item){
+    item.addEventListener('click', function(){
+      burger.classList.remove('on');
+      mobileMenu.classList.remove('on');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('locked');
+    });
+  });
+})();
+
+/* ==========================================================================
+   9. SCROLL REVEAL INTERSECTION OBSERVER
+   ========================================================================== */
+(function initScrollReveal(){
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.14,
+    rootMargin: '0px 0px -60px 0px'
+  });
+
+  document.querySelectorAll('.rev').forEach(function(el){
+    observer.observe(el);
+  });
+})();
+
+/* ==========================================================================
+   10. COUNT-UP STAT ANIMATION & HOVER RE-RUN
+   ========================================================================== */
+function animateStatNumber(el) {
+  var targetValue = parseFloat(el.dataset.to);
+  if (isNaN(targetValue)) return;
+  var decimals = parseInt(el.dataset.dec || '0', 10);
+  var startTime = null;
+  var duration = 1200;
+
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    var progress = Math.min((timestamp - startTime) / duration, 1);
+    var easedProgress = 1 - Math.pow(1 - progress, 3);
+    var currentValue = (targetValue * easedProgress).toFixed(decimals);
+
+    el.textContent = currentValue;
+
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = targetValue.toFixed(decimals);
+    }
+  }
+
+  requestAnimationFrame(step);
+}
+
+(function initCountUpStats(){
+  var counterObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      animateStatNumber(el);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.count').forEach(function(el){
+    counterObserver.observe(el);
+
+    var parent = el.closest('.stat-card, .metric-card, .stat, .hero-stat, .floater, article') || el;
+    parent.addEventListener('mouseenter', function(){
+      animateStatNumber(el);
+    });
+  });
+})();
+
+/* ==========================================================================
+   11. CARD HOVER GLOW & 3D TILT EFFECT
+   ========================================================================== */
+(function initTiltCards(){
+  document.querySelectorAll('.tilt').forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      var rect = card.getBoundingClientRect();
+      var mouseX = e.clientX - rect.left;
+      var mouseY = e.clientY - rect.top;
+
+      card.style.setProperty('--mx', mouseX + 'px');
+      card.style.setProperty('--my', mouseY + 'px');
+
+      var rotateX = ((mouseY / rect.height) - 0.5) * -6;
+      var rotateY = ((mouseX / rect.width) - 0.5) * 6;
+
+      card.style.transform = 'perspective(900px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-6px)';
+    });
+
+    card.addEventListener('mouseleave', function(){
+      card.style.transform = '';
+    });
+  });
+})();
+
+/* ==========================================================================
+   12. FAQ ACCORDION WITH CURSOR TRACKING
+   ========================================================================== */
+(function initFAQ(){
+  document.querySelectorAll('.faq').forEach(function(faqRow){
+    faqRow.addEventListener('mousemove', function(e){
+      var rect = faqRow.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      faqRow.style.setProperty('--faq-x', x + 'px');
+      faqRow.style.setProperty('--faq-y', y + 'px');
+    });
+
+    var btn = faqRow.querySelector('.faq-q');
+    if (!btn) return;
+
+    btn.addEventListener('click', function(){
+      var answer = faqRow.querySelector('.faq-a');
+      var isOpen = faqRow.classList.contains('on');
+
+      document.querySelectorAll('.faq').forEach(function(f){
+        f.classList.remove('on');
+        var qBtn = f.querySelector('.faq-q');
+        if (qBtn) qBtn.setAttribute('aria-expanded', 'false');
+        var aDiv = f.querySelector('.faq-a');
+        if (aDiv) aDiv.style.maxHeight = null;
+      });
+
+      if (!isOpen) {
+        faqRow.classList.add('on');
+        btn.setAttribute('aria-expanded', 'true');
+        if (answer) answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+})();
+
+/* ==========================================================================
+   13. OVERLAY & MODAL SYSTEM MANAGER
+   ========================================================================== */
+var activeOverlayId = null;
+var lastFocusedElement = null;
+
+function closeAllOverlays() {
+  document.querySelectorAll('.overlay').forEach(function(overlay){
+    overlay.classList.remove('on');
+  });
+  
+  var chatPanel = document.getElementById('chatPanel');
+  if (chatPanel) chatPanel.classList.remove('on');
+
+  var scrollOffer = document.getElementById('scrollOffer');
+  if (scrollOffer) scrollOffer.classList.remove('on');
+
+  var iframe = document.getElementById('videoIframe');
+  if (iframe) iframe.src = '';
+
+  document.body.classList.remove('locked');
+
+  if (lastFocusedElement) {
+    try { lastFocusedElement.focus(); } catch(err){}
+    lastFocusedElement = null;
+  }
+
+  activeOverlayId = null;
+}
+
+function openOverlay(id, triggerEl) {
+  closeAllOverlays();
+
+  activeOverlayId = id;
+  if (triggerEl) {
+    lastFocusedElement = triggerEl;
+  } else if (document.activeElement) {
+    lastFocusedElement = document.activeElement;
+  }
+
+  var overlay = document.getElementById(id);
+  if (overlay) {
+    overlay.classList.add('on');
+    document.body.classList.add('locked');
+
+    setTimeout(function(){
+      var input = overlay.querySelector('input, select, button');
+      if (input) input.focus();
+    }, 100);
+  }
+}
+
+(function initOverlayHandlers(){
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var targetId = btn.dataset.open;
+      openOverlay(targetId, btn);
+
+      if (targetId === 'book') {
+        trackEvent('book_call_clicked', { location: 'button_data_open' });
+        trackEvent('booking_started', { step: 1 });
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-video]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var videoUrl = btn.dataset.video;
+      var iframe = document.getElementById('videoIframe');
+      if (iframe && videoUrl) {
+        iframe.src = videoUrl + (videoUrl.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1';
+        openOverlay('videoModal', btn);
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      closeAllOverlays();
+    });
+  });
+
+  document.querySelectorAll('.overlay').forEach(function(overlay){
+    overlay.addEventListener('click', function(e){
+      if (e.target === overlay) closeAllOverlays();
+    });
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeAllOverlays();
+
+    if (e.key === 'Tab' && activeOverlayId) {
+      var overlay = document.getElementById(activeOverlayId);
+      if (overlay && overlay.classList.contains('on')) {
+        var focusables = overlay.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (focusables.length > 0) {
+          var firstEl = focusables[0];
+          var lastEl = focusables[focusables.length - 1];
+          if (e.shiftKey) {
+            if (document.activeElement === firstEl) {
+              e.preventDefault();
+              lastEl.focus();
+            }
+          } else {
+            if (document.activeElement === lastEl) {
+              e.preventDefault();
+              firstEl.focus();
+            }
+          }
+        }
+      }
+    }
+  });
+})();
+
+/* ==========================================================================
+   14. MULTI-STEP BOOKING MODAL & WEB3FORMS INTEGRATION
+   ========================================================================== */
+(function initBookingModal(){
+  var currentStep = 1;
+  var track = document.getElementById('bookStepTrack');
+  var progress = document.getElementById('bookProgress');
+  var stepTitle = document.getElementById('stepTitle');
+  var stepPercent = document.getElementById('stepPercent');
+
+  function updateStep(step) {
+    currentStep = step;
+    if (track) {
+      track.style.transform = 'translateX(-' + ((step - 1) * 33.3333) + '%)';
+    }
+    if (progress) {
+      progress.style.width = (step * 33.3333) + '%';
+    }
+    if (stepTitle) {
+      if (step === 1) stepTitle.textContent = 'Step 1 of 3: Contact Details';
+      else if (step === 2) stepTitle.textContent = 'Step 2 of 3: Needs & Budget';
+      else if (step === 3) stepTitle.textContent = 'Step 3 of 3: Preferred Time';
+    }
+    if (stepPercent) {
+      stepPercent.textContent = Math.round(step * 33.3333) + '%';
+    }
+  }
+
+  function shakeField(input) {
+    input.classList.remove('field-shake');
+    void input.offsetWidth;
+    input.classList.add('field-shake');
+    input.focus();
+  }
+
+  // Step 1 -> Step 2
+  var btnNext1 = document.getElementById('btnNext1');
+  if (btnNext1) {
+    btnNext1.addEventListener('click', function(){
+      var bName = document.getElementById('bName');
+      var bEmail = document.getElementById('bEmail');
+      var valid = true;
+
+      if (!bName || !bName.value.trim()) {
+        if (bName) shakeField(bName);
+        valid = false;
+      }
+      if (!bEmail || !bEmail.value.trim() || bEmail.value.indexOf('@') === -1) {
+        if (bEmail) shakeField(bEmail);
+        valid = false;
+      }
+
+      if (!valid) {
+        showToast('Please provide your name and a valid email address.');
+        return;
+      }
+
+      updateStep(2);
+      trackEvent('booking_started', { step: 2 });
+    });
+  }
+
+  // Step 2 -> Back / Next
+  var btnBack2 = document.getElementById('btnBack2');
+  if (btnBack2) btnBack2.addEventListener('click', function(){ updateStep(1); });
+
+  var btnNext2 = document.getElementById('btnNext2');
+  if (btnNext2) btnNext2.addEventListener('click', function(){ updateStep(3); });
+
+  // Step 3 -> Back / Submit
+  var btnBack3 = document.getElementById('btnBack3');
+  if (btnBack3) btnBack3.addEventListener('click', function(){ updateStep(2); });
+
+  // Option Cards Selection (Needs)
+  document.querySelectorAll('#needsGrid .opt-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      card.classList.toggle('selected');
+    });
+  });
+
+  // Option Pills Selection (Budget)
+  document.querySelectorAll('#budgetGrid .opt-pill').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      document.querySelectorAll('#budgetGrid .opt-pill').forEach(function(p){ p.classList.remove('selected'); });
+      pill.classList.add('selected');
+    });
+  });
+
+  // Time Pills Selection
+  document.querySelectorAll('#timePills .time-pill').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      document.querySelectorAll('#timePills .time-pill').forEach(function(p){ p.classList.remove('selected'); });
+      pill.classList.add('selected');
+    });
+  });
+
+  // Final Submit via Web3Forms
+  var btnSubmitBook = document.getElementById('btnSubmitBook');
+  if (btnSubmitBook) {
+    btnSubmitBook.addEventListener('click', async function(){
+      var bName = document.getElementById('bName');
+      var bEmail = document.getElementById('bEmail');
+      var botcheck = document.getElementById('bBotcheck');
+
+      var selectedNeeds = [];
+      document.querySelectorAll('#needsGrid .opt-card.selected').forEach(function(c){
+        selectedNeeds.push(c.dataset.value);
+      });
+
+      var budget = document.querySelector('#budgetGrid .opt-pill.selected');
+      var preferredTime = document.querySelector('#timePills .time-pill.selected');
+
+      var fd = new FormData();
+      fd.append('name', bName ? bName.value.trim() : '');
+      fd.append('email', bEmail ? bEmail.value.trim() : '');
+      if (botcheck && botcheck.checked) fd.append('botcheck', 'true');
+      fd.append('services_needed', selectedNeeds.join(', ') || 'Not specified');
+      fd.append('budget', budget ? budget.dataset.value : 'Not specified');
+      fd.append('preferred_time', preferredTime ? preferredTime.dataset.time : 'Not specified');
+
+      var result = await submitFormToWeb3Forms(fd, 'Booking Form Audit Lead - AXIOM', btnSubmitBook);
+
+      if (result.success) {
+        var formDiv = document.getElementById('bookForm');
+        var doneDiv = document.getElementById('bookDone');
+        if (formDiv) formDiv.style.display = 'none';
+        if (doneDiv) doneDiv.style.display = 'block';
+
+        launchConfetti();
+        showToast('Audit request submitted successfully!');
+        sessionStorage.setItem('axiom_booked', 'true');
+
+        trackEvent('booking_completed', {
+          name: bName ? bName.value : '',
+          email: bEmail ? bEmail.value : ''
+        });
+      }
+    });
+  }
+
+  // Canvas Confetti Effect
+  function launchConfetti() {
+    var canvas = document.getElementById('confettiCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+
+    var particles = [];
+    var colors = ['#6E5BFF', '#00E5C0', '#F08B33', '#FFFFFF', '#A399FF'];
+
+    for (var i = 0; i < 75; i++) {
+      particles.push({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.7) * 14,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        rSpeed: (Math.random() - 0.5) * 10,
+        opacity: 1
+      });
+    }
+
+    var startTime = performance.now();
+    function animate(now) {
+      var elapsed = now - startTime;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(function(p){
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.3;
+        p.rotation += p.rSpeed;
+        p.opacity = Math.max(0, 1 - elapsed / 2200);
+
+        ctx.save();
+        ctx.globalAlpha = p.opacity;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+      });
+
+      if (elapsed < 2200) {
+        requestAnimationFrame(animate);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+})();
+
+/* ==========================================================================
+   15. EXIT INTENT POPUP & WEB3FORMS SUBMISSION
+   ========================================================================== */
+(function initExitIntent(){
+  var triggered = false;
+  document.addEventListener('mouseout', function(e){
+    if (triggered || e.clientY > 0 || e.relatedTarget) return;
+    if (sessionStorage.getItem('axiom_exit_shown') || sessionStorage.getItem('axiom_booked')) return;
+    if (document.querySelector('.overlay.on') || activeOverlayId) return;
+
+    triggered = true;
+    sessionStorage.setItem('axiom_exit_shown', 'true');
+    setTimeout(function(){
+      openOverlay('exit');
+    }, 200);
+  });
+
+  var submitExitBtn = document.getElementById('submitExit');
+  var exitForm = document.getElementById('exitForm');
+  if (submitExitBtn && exitForm) {
+    exitForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var fd = new FormData(exitForm);
+      var result = await submitFormToWeb3Forms(fd, 'Exit-Intent Checklist Lead - AXIOM', submitExitBtn);
+
+      if (result.success) {
+        closeAllOverlays();
+        showToast('Checklist sent to your email!');
+        trackEvent('exit_popup_captured', { email: fd.get('email') });
+      }
+    });
+  }
+})();
+
+/* ==========================================================================
+   16. SCROLL-TRIGGERED OFFER
+   ========================================================================== */
+(function initScrollOffer(){
+  var offer = document.getElementById('scrollOffer');
+  var closeBtn = document.getElementById('closeScrollOffer');
+  if (!offer) return;
+
+  if (sessionStorage.getItem('axiom_offer_dismissed')) return;
+
+  window.addEventListener('scroll', function(){
+    if (sessionStorage.getItem('axiom_offer_dismissed')) return;
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var scrollRatio = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+
+    if (scrollRatio >= 0.60 && !activeOverlayId && !document.querySelector('.overlay.on')) {
+      offer.classList.add('on');
+    }
+  }, { passive: true });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function(){
+      offer.classList.remove('on');
+      sessionStorage.setItem('axiom_offer_dismissed', 'true');
+    });
+  }
+})();
+
+/* ==========================================================================
+   17. CHAT ASSISTANT & LEAD CAPTURE
+   ========================================================================== */
+(function initChatAssistant(){
+  var bubble = document.getElementById('chatBubble');
+  var preview = document.getElementById('chatPreview');
+  var previewText = document.getElementById('chatPreviewText');
+  var typing = document.getElementById('chatTyping');
+  var panel = document.getElementById('chatPanel');
+  var closeChat = document.getElementById('closeChat');
+  var chatBody = document.getElementById('chatBody');
+  var chatLeadForm = document.getElementById('chatLeadForm');
+
+  if (!bubble || !panel) return;
+
+  setTimeout(function(){
+    if (sessionStorage.getItem('axiom_chat_dismissed') || panel.classList.contains('on')) return;
+    if (preview) {
+      preview.classList.add('on');
+      setTimeout(function(){
+        if (typing) typing.style.display = 'none';
+        if (previewText) previewText.style.display = 'block';
+      }, 1500);
+    }
+  }, 15000);
+
+  function toggleChat() {
+    var isOpen = panel.classList.toggle('on');
+    if (preview) preview.classList.remove('on');
+    if (isOpen) {
+      sessionStorage.setItem('axiom_chat_dismissed', 'true');
+      trackEvent('chat_opened', { time: new Date().toISOString() });
+    }
+  }
+
+  bubble.addEventListener('click', toggleChat);
+  if (preview) preview.addEventListener('click', toggleChat);
+  if (closeChat) closeChat.addEventListener('click', function(){ panel.classList.remove('on'); });
+
+  document.querySelectorAll('.chat-qr-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var replyType = btn.dataset.reply;
+      if (replyType === 'book') {
+        panel.classList.remove('on');
+        openOverlay('book', btn);
+        trackEvent('book_call_clicked', { location: 'chat_quick_reply' });
+        return;
+      }
+
+      var userText = btn.textContent;
+      appendMsg(userText, 'user');
+
+      setTimeout(function(){
+        if (replyType === 'automations') {
+          appendMsg('We build 24/7 lead intake, automated CRM updating, custom AI voice agents, and multi-channel follow-ups!', 'bot');
+        } else if (replyType === 'speed') {
+          appendMsg('Core builds go live in just 14 days! You get access to a live progress dashboard with daily updates.', 'bot');
+        }
+      }, 600);
+    });
+  });
+
+  if (chatLeadForm) {
+    chatLeadForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var submitBtn = document.getElementById('btnSubmitChat');
+      var fd = new FormData(chatLeadForm);
+      var result = await submitFormToWeb3Forms(fd, 'Chat Panel Lead - AXIOM', submitBtn);
+
+      if (result.success) {
+        appendMsg(fd.get('email'), 'user');
+        appendMsg('Thank you! We received your email and will reach out shortly.', 'bot');
+        chatLeadForm.reset();
+        showToast('Contact info received!');
+        trackEvent('chat_lead_captured', { email: fd.get('email') });
+      }
+    });
+  }
+
+  function appendMsg(text, sender) {
+    if (!chatBody) return;
+    var msg = document.createElement('div');
+    msg.className = 'chat-msg ' + sender;
+    msg.textContent = text;
+    chatBody.appendChild(msg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+})();
+
+/* ==========================================================================
+   18. COOKIE CONSENT BANNER & PREFERENCE MANAGER (12-MONTH LOCALSTORAGE MEMORY)
+   ========================================================================== */
+(function initCookieConsent(){
+  var banner = document.getElementById('cookieBanner');
+  var acceptBtn = document.getElementById('cookieAccept');
+  var manageBtn = document.getElementById('cookieManage');
+  var cookieModal = document.getElementById('cookieModal');
+  var savePrefsBtn = document.getElementById('btnSaveCookiePrefs');
+  var toggleAnalytics = document.getElementById('toggleAnalytics');
+
+  if (!banner) return;
+
+  // Check 12-month localStorage consent
+  var storedConsentStr = localStorage.getItem('axiom_cookie_consent');
+  if (storedConsentStr) {
+    try {
+      var consentObj = JSON.parse(storedConsentStr);
+      var isExpired = consentObj.expiry && Date.now() > consentObj.expiry;
+      if (!isExpired) {
+        if (consentObj.analytics) {
+          initTrackingScripts();
+        }
+        return; // Valid consent exists, do not show banner
+      }
+    } catch(e) {}
+  }
+
+  // Show banner after 2 seconds if no valid consent
+  setTimeout(function(){
+    banner.classList.add('on');
+  }, 2000);
+
+  function saveConsent(analyticsAllowed) {
+    var expiryTime = Date.now() + (365 * 24 * 60 * 60 * 1000); // 12 Months
+    var consentData = {
+      essential: true,
+      analytics: !!analyticsAllowed,
+      expiry: expiryTime,
+      date: new Date().toISOString()
+    };
+
+    localStorage.setItem('axiom_cookie_consent', JSON.stringify(consentData));
+    banner.classList.remove('on');
+    closeAllOverlays();
+
+    if (analyticsAllowed) {
+      initTrackingScripts();
+      showToast('Cookie preferences saved: Analytics Enabled');
+    } else {
+      showToast('Cookie preferences saved: Essential Only');
+    }
+  }
+
+  if (acceptBtn) {
+    acceptBtn.addEventListener('click', function(){
+      saveConsent(true);
+    });
+  }
+
+  if (manageBtn) {
+    manageBtn.addEventListener('click', function(){
+      openOverlay('cookieModal');
+    });
+  }
+
+  if (savePrefsBtn) {
+    savePrefsBtn.addEventListener('click', function(){
+      var analyticsChoice = toggleAnalytics ? toggleAnalytics.checked : false;
+      saveConsent(analyticsChoice);
+    });
+  }
+})();
+
+/* ==========================================================================
+   19. MOBILE STICKY CTA BAR (< 900px)
+   ========================================================================== */
+(function initMobileCtaBar(){
+  var bar = document.getElementById('mobileCtaBar');
+  if (!bar || window.innerWidth > 900) return;
+
+  var lastY = window.scrollY;
+
+  window.addEventListener('scroll', function(){
+    var currentY = window.scrollY;
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = maxScroll > 0 ? currentY / maxScroll : 0;
+
+    var isModalOpen = document.querySelector('.overlay.on') || (document.getElementById('cookieBanner') && document.getElementById('cookieBanner').classList.contains('on'));
+
+    if (ratio >= 0.30 && !isModalOpen) {
+      if (currentY < lastY - 5) {
+        bar.classList.add('on');
+      } else if (currentY > lastY + 5) {
+        bar.classList.remove('on');
+      }
+    } else {
+      bar.classList.remove('on');
+    }
+    lastY = currentY;
+  }, { passive: true });
+})();
+
+/* ==========================================================================
+   20. TOAST NOTIFICATION SYSTEM
+   ========================================================================== */
+var toastTimer;
+function showToast(message) {
+  var toastEl = document.getElementById('toast');
+  if (!toastEl) return;
+
+  toastEl.textContent = message;
+  toastEl.classList.add('on');
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){
+    toastEl.classList.remove('on');
+  }, 3200);
+}
+
+/* ==========================================================================
+   21. MARQUEE DUPLICATION
+   ========================================================================== */
+(function initMarquee(){
+  var track = document.getElementById('mq');
+  if (track) {
+    track.innerHTML += track.innerHTML;
+  }
+})();
+
+/* ==========================================================================
+   22. MAGNETIC BUTTONS (DESKTOP ONLY)
+   ========================================================================== */
+(function initMagneticButtons(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth <= 900) return;
+
+  var buttons = document.querySelectorAll('.btn-primary, .btn-ghost');
+  
+  document.addEventListener('mousemove', function(e){
+    var mx = e.clientX;
+    var my = e.clientY;
+
+    buttons.forEach(function(btn){
+      var rect = btn.getBoundingClientRect();
+      var bx = rect.left + rect.width / 2;
+      var by = rect.top + rect.height / 2;
+      var dist = Math.hypot(mx - bx, my - by);
+
+      if (dist < 80) {
+        var pull = (1 - dist / 80);
+        var tx = (mx - bx) * pull * 0.35;
+        var ty = (my - by) * pull * 0.35;
+        btn.style.transform = 'translate3d(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px, 0)';
+        
+        var label = btn.querySelector('span');
+        if (label) {
+          label.style.transform = 'translate3d(' + (tx * 0.5).toFixed(2) + 'px, ' + (ty * 0.5).toFixed(2) + 'px, 0)';
+        }
+      } else {
+        btn.style.transform = '';
+        var label = btn.querySelector('span');
+        if (label) label.style.transform = '';
+      }
+    });
+  });
+})();
+
+/* ==========================================================================
+   23. CURSOR STATE CHANGES
+   ========================================================================== */
+(function initCursorState(){
+  var glow = document.getElementById('glow');
+  if (!glow || window.innerWidth <= 900) return;
+
+  document.querySelectorAll('a, button').forEach(function(el){
+    el.addEventListener('mouseenter', function(){
+      glow.classList.add('hover-link');
+    });
+    el.addEventListener('mouseleave', function(){
+      glow.classList.remove('hover-link');
+    });
+  });
+
+  document.querySelectorAll('.svc, .member').forEach(function(el){
+    el.addEventListener('mouseenter', function(){
+      glow.classList.add('hover-card');
+    });
+    el.addEventListener('mouseleave', function(){
+      glow.classList.remove('hover-card');
+    });
+  });
+})();
+
+/* ==========================================================================
+   25. CLIP-PATH REVEALS & PARALLAX
+   ========================================================================== */
+(function initClipReveals(){
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.clip-reveal').forEach(function(el){
+    observer.observe(el);
+  });
+})();
+
+(function initParallax(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth <= 900) return;
+
+  var orbA = document.querySelector('.orb-a');
+  var orbB = document.querySelector('.orb-b');
+  var grid = document.querySelector('.grid-bg');
+  var fCards = document.querySelectorAll('.f-card');
+
+  var lastScrollY = window.scrollY;
+  var scheduledRAF = false;
+
+  function applyParallax(){
+    scheduledRAF = false;
+    var sy = lastScrollY;
+
+    if (orbA) orbA.style.transform = 'translate3d(0, ' + (sy * 0.3).toFixed(1) + 'px, 0)';
+    if (orbB) orbB.style.transform = 'translate3d(0, ' + (sy * 0.25).toFixed(1) + 'px, 0)';
+    if (grid) grid.style.transform = 'translate3d(0, ' + (sy * 0.15).toFixed(1) + 'px, 0)';
+
+    fCards.forEach(function(card, idx){
+      var speed = idx % 2 === 0 ? 0.6 : 0.45;
+      card.style.transform = 'translate3d(0, ' + (sy * speed * -0.5).toFixed(1) + 'px, 0)';
+    });
+  }
+
+  window.addEventListener('scroll', function(){
+    lastScrollY = window.scrollY;
+    if (!scheduledRAF) {
+      scheduledRAF = true;
+      requestAnimationFrame(applyParallax);
+    }
+  }, { passive: true });
+})();
+
+/* ==========================================================================
+   26. BACK TO TOP BUTTON WITH CIRCULAR PROGRESS
+   ========================================================================== */
+(function initBackToTop(){
+  var btn = document.getElementById('backToTop');
+  var ring = document.getElementById('ringBar');
+  if (!btn) return;
+
+  var circumference = 2 * Math.PI * 26;
+
+  window.addEventListener('scroll', function(){
+    var scrollY = window.scrollY;
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = maxScroll > 0 ? scrollY / maxScroll : 0;
+
+    btn.classList.toggle('on', ratio > 0.4);
+
+    if (ring) {
+      var offset = circumference - (ratio * circumference);
+      ring.style.strokeDashoffset = Math.max(0, offset);
+    }
+  }, { passive: true });
+
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+
+/* ==========================================================================
+   27. TESTIMONIAL MARQUEE DUPLICATION
+   ========================================================================== */
+(function initTestimonialMarquee(){
+  var colUp = document.getElementById('qColUp');
+  var colDown = document.getElementById('qColDown');
+  if (colUp) colUp.innerHTML += colUp.innerHTML;
+  if (colDown) colDown.innerHTML += colDown.innerHTML;
+})();
+
+/* ==========================================================================
+   28. STAGGERED NAV ENTRANCE & ACTIVE NAV HIGHLIGHTING
+   ========================================================================== */
+(function initStaggeredNav(){
+  var links = document.querySelectorAll('.nav-links a');
+  links.forEach(function(link, idx){
+    link.style.transitionDelay = (idx * 0.06 + 0.1).toFixed(2) + 's';
+  });
+})();
+
+(function initActiveNav(){
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a');
+
+  function updateActiveNav() {
+    var scrollPos = window.scrollY + 140;
+    sections.forEach(function(sec){
+      var top = sec.offsetTop;
+      var height = sec.offsetHeight;
+      var id = sec.getAttribute('id');
+
+      if (scrollPos >= top && scrollPos < top + height) {
+        navLinks.forEach(function(link){
+          if (link.getAttribute('href') === '#' + id) {
+            link.classList.add('active-nav');
+          } else {
+            link.classList.remove('active-nav');
+          }
+        });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+})();
+
+/* ==========================================================================
+   29. TOOLTIP SYSTEM & SHORTCUTS
+   ========================================================================== */
+(function initTooltipSystem(){
+  var tooltip = document.getElementById('globalTooltip');
+  if (!tooltip) {
+    tooltip = document.createElement('div');
+    tooltip.id = 'globalTooltip';
+    tooltip.className = 'tooltip-box';
+    tooltip.setAttribute('role', 'tooltip');
+    document.body.appendChild(tooltip);
+  }
+
+  var tipTimeout = null;
+
+  document.addEventListener('mouseover', function(e){
+    var target = e.target.closest('[data-tip]');
+    if (!target) return;
+
+    var text = target.getAttribute('data-tip');
+    if (!text) return;
+
+    clearTimeout(tipTimeout);
+    tipTimeout = setTimeout(function(){
+      tooltip.textContent = text;
+      var rect = target.getBoundingClientRect();
+      var tipRect = tooltip.getBoundingClientRect();
+
+      var top = rect.top - tipRect.height - 8;
+      var left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+
+      if (top < 10) top = rect.bottom + 8;
+      if (left < 10) left = 10;
+      if (left + tipRect.width > window.innerWidth - 10) {
+        left = window.innerWidth - tipRect.width - 10;
+      }
+
+      tooltip.style.top = top + 'px';
+      tooltip.style.left = left + 'px';
+      tooltip.classList.add('on');
+    }, 400);
+  });
+
+  document.addEventListener('mouseout', function(e){
+    var target = e.target.closest('[data-tip]');
+    if (target) {
+      clearTimeout(tipTimeout);
+      tooltip.classList.remove('on');
+    }
+  });
+})();
+
+(function initGlobalShortcutsAndCopy(){
+  document.addEventListener('keydown', function(e){
+    var tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (document.activeElement && document.activeElement.isContentEditable)) {
+      return;
+    }
+    if ((e.key === 'b' || e.key === 'B') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      openOverlay('book');
+    }
+  });
+
+  var footerEmail = document.getElementById('footerEmail');
+  if (footerEmail) {
+    footerEmail.addEventListener('click', function(e){
+      e.preventDefault();
+      var email = 'hello@axiom-ai.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function(){
+          showToast('Copied hello@axiom-ai.com to clipboard!');
+        }).catch(function(){
+          showToast('Copied hello@axiom-ai.com');
+        });
+      } else {
+        showToast('Copied hello@axiom-ai.com');
+      }
+    });
+  }
+})();
+
+/* ==========================================================================
+   30. 404 UNRECOGNIZED HASH ROUTER
+   ========================================================================== */
+(function init404Handler(){
+  var validHashes = [
+    '', '#', '#top', '#hero', '#services', '#results', '#work', '#process', '#pricing', '#team', '#faq', '#contact', '#book', '#privacy', '#terms'
+  ];
+
+  function checkHashRoute() {
+    var hash = window.location.hash;
+    var notFoundSec = document.getElementById('notFoundSection');
+    var badHashEl = document.getElementById('badHashName');
+    var mainSections = document.querySelectorAll('main > section:not(#notFoundSection)');
+
+    if (!hash || validHashes.indexOf(hash.toLowerCase()) > -1 || document.querySelector(hash)) {
+      if (notFoundSec) notFoundSec.style.display = 'none';
+      mainSections.forEach(function(sec){ sec.style.display = ''; });
+    } else {
+      if (notFoundSec) {
+        if (badHashEl) badHashEl.textContent = hash;
+        notFoundSec.style.display = 'block';
+        mainSections.forEach(function(sec){ sec.style.display = 'none'; });
+        window.scrollTo(0, 0);
+      }
+    }
+  }
+
+  window.addEventListener('hashchange', checkHashRoute);
+  window.addEventListener('load', checkHashRoute);
+
+  var btnBackHome = document.getElementById('btnBackHome');
+  if (btnBackHome) {
+    btnBackHome.addEventListener('click', function(e){
+      e.preventDefault();
+      history.pushState('', document.title, window.location.pathname + window.location.search);
+      checkHashRoute();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

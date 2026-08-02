@@ -1,0 +1,10 @@
+node_modules/
+package.json
+package-lock.json
+.playwright/
+screenshot_*.png
+screenshot_*.jpg
+scratch/
+*.js
+.DS_Store
+Thumbs.db
