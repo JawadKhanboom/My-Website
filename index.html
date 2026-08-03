@@ -609,15 +609,17 @@ button:active, .btn:active {
 }
 
 .btn-ghost {
-  border-color: var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--text);
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
 }
 
 .btn-ghost:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--accent-2);
+  color: #FFFFFF;
+  background: rgba(0, 229, 192, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 229, 192, 0.2);
 }
 
 /* Button Spinner */
@@ -2934,23 +2936,127 @@ input:checked + .toggle-slider::before {
   }
 }
 
-@media (max-width: 900px) {
-  .quotes-container { height: auto; overflow: visible; mask-image: none; -webkit-mask-image: none; }
-  .quotes-columns { display: grid; grid-template-columns: 1fr; gap: 22px; }
-  .quote-col-up, .quote-col-down { animation: none !important; transform: none !important; }
-}
-
 /* ==========================================================================
-   18. REDUCED MOTION ACCESSIBILITY & MOBILE RESTRAINTS
+   18. RESPONSIVE MOBILE POLISH & HIGH-CONTRAST DARK STYLING (< 900px)
    ========================================================================== */
-/* Viewport & Reduced Motion Performance Overrides */
 @media (max-width: 1200px) {
   .tilt { transform: none !important; }
 }
 
 @media (max-width: 900px) {
+  /* Section Spacing & Remove Empty Vertical Gaps */
+  section {
+    padding: 56px 0 !important;
+  }
+
+  .hero {
+    padding: 120px 0 52px !important;
+  }
+
+  .sec-head {
+    margin-bottom: 28px !important;
+  }
+
+  .sec-sub {
+    font-size: 14.5px !important;
+    color: #C0C0D6 !important;
+    line-height: 1.6 !important;
+  }
+
+  h2 {
+    font-size: clamp(26px, 7vw, 34px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.025em !important;
+  }
+
+  h3 {
+    font-size: 20px !important;
+  }
+
+  /* Card Containers — Darker, High-Contrast Surface & Padding */
+  .svc, .case-card, .pricing-card, .founder-col, .quote, .stat {
+    padding: 24px 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background: linear-gradient(180deg, rgba(20, 20, 32, 0.95), rgba(10, 10, 16, 0.98)) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  .svc-grid, .case-grid, .pricing-grid, .founder-grid, .stats {
+    gap: 16px !important;
+  }
+
+  /* Button Visibility & High-Contrast Styling on Mobile */
+  .btn {
+    min-height: 48px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 13px 22px !important;
+  }
+
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .btn-ghost:hover, .btn-ghost:active {
+    background: rgba(0, 229, 192, 0.2) !important;
+    border-color: var(--accent-2) !important;
+    color: #FFFFFF !important;
+  }
+
+  .btn-primary {
+    box-shadow: 0 8px 28px rgba(110, 91, 255, 0.5) !important;
+  }
+
+  /* Mobile Sticky CTA Bar */
+  #mobileCtaBar {
+    background: #08080E !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+    padding: 12px 18px !important;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.8) !important;
+  }
+
+  #mobileCtaBar .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 15px !important;
+  }
+
+  /* Cookie Consent Banner */
+  #cookieBanner {
+    background: #0C0C16 !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  /* Testimonials on Mobile */
+  .quotes-container { height: auto !important; overflow: visible !important; mask-image: none !important; -webkit-mask-image: none !important; }
+  .quotes-columns { display: grid !important; grid-template-columns: 1fr !important; gap: 16px !important; }
+  .quote-col-up, .quote-col-down { animation: none !important; transform: none !important; }
+
+  /* Performance tweaks on mobile */
   .mq-track { animation-duration: 16s !important; }
-  .quote-col-up, .quote-col-down { animation-duration: 20s !important; }
+}
+
+@media (max-width: 600px) {
+  .hero-cta {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .trust {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
