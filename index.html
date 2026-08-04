@@ -801,26 +801,36 @@ h1 {
   transition: transform 0.85s var(--ease-out-expo), opacity 0.85s var(--ease-out-expo);
 }
 
-/* Headline per-word hover colour fill (left-to-right wipe) */
-.word i.hov { position: relative; }
-.word i.hov::before {
+/* Headline per-LETTER hover colour fill (left-to-right wipe per glyph) */
+.ltr {
+  position: relative;
+  display: inline-block;
+  /* inherit every metric so the overlay lands exactly on the glyph */
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+.ltr::before {
   content: attr(data-text);
   position: absolute;
   top: 0;
   left: 0;
   width: 0;
   overflow: hidden;
-  white-space: nowrap;
+  white-space: pre;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  transition: width 0.4s var(--ease-out-expo);
+  transition: width 0.3s var(--ease-out-expo);
   pointer-events: none;
 }
 @media (hover: hover) and (min-width: 901px) {
-  .word i.hov:hover::before { width: 100%; }
+  .ltr:hover::before { width: 100%; }
 }
 
 body.loaded .word i {
@@ -2994,7 +3004,7 @@ input:checked + .toggle-slider::before {
   }
 
   .hero {
-    padding: 120px 0 52px !important;
+    padding: 100px 0 52px !important;
   }
 
   .sec-head {
@@ -3112,6 +3122,7 @@ input:checked + .toggle-slider::before {
   }
   .rev { opacity: 1 !important; transform: none !important; }
   .word i { transform: none !important; opacity: 1 !important; }
+  .ltr::before { transition: none !important; width: 0 !important; }
   #loader { display: none !important; }
   .svc::after, .cta-box::after, .case-card::after, .pricing-card.popular::after { animation: none !important; opacity: 0 !important; }
   .clip-reveal { clip-path: none !important; }
@@ -4228,6 +4239,9 @@ document.addEventListener('DOMContentLoaded', function(){
   var headline = document.getElementById('headline');
   if (!headline) return;
 
+  var fullText = headline.textContent.replace(/\s+/g, ' ').trim();
+  headline.setAttribute('aria-label', fullText);
+
   var htmlContent = headline.innerHTML;
   var tempContainer = document.createElement('div');
   tempContainer.innerHTML = htmlContent;
@@ -4244,8 +4258,13 @@ document.addEventListener('DOMContentLoaded', function(){
           return;
         }
         var delay = (wordIndex * 0.07 + 0.15).toFixed(2);
-        var safe = w.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-        outputHTML += '<span class="word"><i class="hov" data-text="' + safe + '" style="transition-delay:' + delay + 's">' + w + '</i></span> ';
+        var letters = '';
+        for (var c = 0; c < w.length; c++) {
+          var ch = w.charAt(c);
+          var safe = ch.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+          letters += '<span class="ltr" data-text="' + safe + '">' + safe + '</span>';
+        }
+        outputHTML += '<span class="word"><i style="transition-delay:' + delay + 's">' + letters + '</i></span> ';
         wordIndex++;
       });
     } else {
@@ -4322,7 +4341,7 @@ document.addEventListener('DOMContentLoaded', function(){
     rootMargin: '0px 0px -60px 0px'
   });
 
-  document.querySelectorAll('.rev').forEach(function(el){
+  document.querySelectorAll('.rev, .clip-reveal').forEach(function(el){
     observer.observe(el);
   });
 })();
