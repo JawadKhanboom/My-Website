@@ -70,7 +70,7 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "High-Converting AI Websites",
+          "name": "High-Converting Websites",
           "description": "WebGL animations, sub-50ms page speeds, headless CMS, and responsive UX."
         }
       },
@@ -702,7 +702,7 @@ button:active, .btn:active {
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 190px 0 110px;
+  padding: clamp(120px, 15vh, 150px) 0 100px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -799,6 +799,28 @@ h1 {
   transform: translateY(105%);
   opacity: 0;
   transition: transform 0.85s var(--ease-out-expo), opacity 0.85s var(--ease-out-expo);
+}
+
+/* Headline per-word hover colour fill (left-to-right wipe) */
+.word i.hov { position: relative; }
+.word i.hov::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: width 0.4s var(--ease-out-expo);
+  pointer-events: none;
+}
+@media (hover: hover) and (min-width: 901px) {
+  .word i.hov:hover::before { width: 100%; }
 }
 
 body.loaded .word i {
@@ -1181,12 +1203,33 @@ h2 {
 
 .step {
   display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 24px;
-  padding: 40px 0;
+  grid-template-columns: clamp(110px, 13vw, 165px) 1fr;
+  gap: 28px;
+  padding: 30px 0;
   border-top: 1px solid var(--line);
-  align-items: start;
+  align-items: center;
   transition: opacity 0.4s var(--ease-out-expo), background-color 0.4s;
+}
+
+.step-img {
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: linear-gradient(150deg, #171726, #0C0C14);
+  transition: border-color 0.45s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+}
+
+.step:hover .step-img {
+  border-color: rgba(110, 91, 255, 0.45);
+  transform: translateY(-4px);
+}
+
+.step-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .step:last-child {
@@ -1217,7 +1260,8 @@ h2 {
 }
 
 @media (max-width: 600px) {
-  .step { grid-template-columns: 1fr; gap: 8px; }
+  .step { grid-template-columns: 1fr; gap: 16px; padding: 26px 0; }
+  .step-img { width: 116px; }
 }
 
 /* ==========================================================================
@@ -3201,7 +3245,7 @@ input:checked + .toggle-slider::before {
         <article class="svc rev tilt" style="transition-delay:0.12s">
           <span class="svc-num">02</span>
           <div class="svc-ico">◈</div>
-          <h3>AI Websites</h3>
+          <h3>Websites</h3>
           <p>High-converting sites engineered to sell, not just sit there. Fast, animated, and wired directly into your booking calendar and CRM.</p>
           <ul>
             <li>Conversion-first architecture</li>
@@ -3262,37 +3306,59 @@ input:checked + .toggle-slider::before {
       <div class="process-layout">
         <div class="sec-head rev process-sticky">
           <span class="eyebrow">How it works</span>
-          <h2>From audit to <span class="serif grad-text">live system</span> in 14 days.</h2>
-          <p class="sec-sub">Our streamlined 4-step deployment framework ensures rapid execution with zero operational downtime.</p>
+          <h2>From audit to <span class="serif grad-text">live system</span>, step by step.</h2>
+          <p class="sec-sub">Our five-step deployment framework takes you from first call to a live, monitored system.</p>
         </div>
 
         <div class="steps">
           <div class="step rev">
-            <div class="step-n">STEP 01</div>
+            <div class="step-img">
+              <img src="step-1-audit.webp" width="600" height="600" loading="eager" decoding="async" alt="Clipboard and magnifying glass icon" />
+            </div>
             <div>
+              <div class="step-n">STEP 01</div>
               <h3>Audit</h3>
               <p>A focused 30-minute diagnostic call where we map every manual task in your business and quantify what inefficiency costs you monthly.</p>
             </div>
           </div>
           <div class="step rev">
-            <div class="step-n">STEP 02</div>
+            <div class="step-img">
+              <img src="step-2-blueprint.webp" width="600" height="600" loading="lazy" decoding="async" alt="Rolled blueprint showing a system flowchart" />
+            </div>
             <div>
+              <div class="step-n">STEP 02</div>
               <h3>Blueprint</h3>
               <p>We architect the complete system — what gets automated, what gets rebuilt, and how traffic routes. Fixed scope, fixed timeline, clear outcomes.</p>
             </div>
           </div>
           <div class="step rev">
-            <div class="step-n">STEP 03</div>
+            <div class="step-img">
+              <img src="step-3-build.webp" width="600" height="600" loading="lazy" decoding="async" alt="Isometric stack of glowing building blocks" />
+            </div>
             <div>
+              <div class="step-n">STEP 03</div>
               <h3>Build</h3>
               <p>Two weeks of intensive execution. You get access to a private build dashboard with real-time progress updates daily.</p>
             </div>
           </div>
           <div class="step rev">
-            <div class="step-n">STEP 04</div>
+            <div class="step-img">
+              <img src="step-4-launch.webp" width="600" height="600" loading="lazy" decoding="async" alt="Rocket launching upward" />
+            </div>
             <div>
-              <h3>Scale</h3>
-              <p>We test, launch, and monitor the infrastructure. As your pipeline grows, our ongoing optimization keeps operations seamless.</p>
+              <div class="step-n">STEP 04</div>
+              <h3>Launch</h3>
+              <p>We deploy, test, and fine-tune everything to ensure a smooth launch. You get a fully functional system — ready to scale.</p>
+            </div>
+          </div>
+          <div class="step rev">
+            <div class="step-img">
+              <img src="step-5-optimize.webp" width="600" height="600" loading="lazy" decoding="async" alt="Dashboard chart trending upward with a checkmark" />
+            </div>
+            <div>
+              <div class="step-n">STEP 05</div>
+              <h3>Optimize</h3>
+              <p>We monitor performance, optimize workflows, and provide ongoing support to keep your system growing with your business.</p>
             </div>
           </div>
         </div>
@@ -3484,7 +3550,7 @@ input:checked + .toggle-slider::before {
       <div class="f-col">
         <h4>Services</h4>
         <a href="#services">AI Automation</a>
-        <a href="#services">AI Websites</a>
+        <a href="#services">Websites</a>
         <a href="#services">Paid Advertising</a>
       </div>
       <div class="f-col">
@@ -4178,7 +4244,8 @@ document.addEventListener('DOMContentLoaded', function(){
           return;
         }
         var delay = (wordIndex * 0.07 + 0.15).toFixed(2);
-        outputHTML += '<span class="word"><i style="transition-delay:' + delay + 's">' + w + '</i></span> ';
+        var safe = w.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        outputHTML += '<span class="word"><i class="hov" data-text="' + safe + '" style="transition-delay:' + delay + 's">' + w + '</i></span> ';
         wordIndex++;
       });
     } else {
