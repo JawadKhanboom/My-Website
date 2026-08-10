@@ -1693,15 +1693,63 @@ h2 {
   top: 140px;
 }
 
+.sticky-label {
+  margin-top: 24px;
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: rgba(0, 229, 192, 0.1);
+  border: 1px solid rgba(0, 229, 192, 0.2);
+  color: var(--accent-1);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.sticky-label.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 900px) {
   .process-layout { grid-template-columns: 1fr; gap: 40px; }
   .process-sticky { position: static; }
+  .workflow-line { display: none; }
 }
 
 .steps {
   display: grid;
   gap: 0;
   position: relative;
+}
+
+/* Workflow Connector Line */
+.workflow-line {
+  position: absolute;
+  top: 30px; /* offset by padding */
+  bottom: 30px;
+  left: -40px; /* place to the left of steps */
+  width: 2px;
+  background: var(--line);
+  z-index: 1;
+}
+
+.workflow-line-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: var(--accent-1);
+  box-shadow: 0 0 10px var(--accent-1);
+  transition: height 0.2s ease-out;
+}
+
+@media (max-width: 900px) {
+  .workflow-line { left: -20px; }
 }
 
 .step {
@@ -1711,7 +1759,13 @@ h2 {
   padding: 30px 0;
   border-top: 1px solid var(--line);
   align-items: center;
-  transition: opacity 0.4s var(--ease-out-expo), background-color 0.4s;
+  transition: opacity 0.5s var(--ease-out-expo), background-color 0.4s;
+  opacity: 0.35; /* default unselected state */
+  position: relative;
+}
+
+.step.is-active {
+  opacity: 1;
 }
 
 .step-img {
@@ -1720,12 +1774,19 @@ h2 {
   border: 1px solid var(--line);
   overflow: hidden;
   background: linear-gradient(150deg, #171726, #0C0C14);
+  transform: scale(0.96);
   transition: border-color 0.45s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+}
+
+.step.is-active .step-img {
+  transform: scale(1);
+  border-color: rgba(0, 229, 192, 0.4);
+  box-shadow: 0 0 30px rgba(0, 229, 192, 0.1);
 }
 
 .step:hover .step-img {
   border-color: rgba(110, 91, 255, 0.45);
-  transform: translateY(-4px);
+  transform: translateY(-4px) scale(1);
 }
 
 .step-img img {
@@ -1742,9 +1803,14 @@ h2 {
 .step-n {
   font-size: 13px;
   font-weight: 700;
-  color: var(--accent-2);
+  color: var(--muted);
   letter-spacing: 0.14em;
   padding-top: 4px;
+  transition: color 0.4s;
+}
+
+.step.is-active .step-n {
+  color: var(--accent-1); /* Mint */
 }
 
 .step h3 {
@@ -3920,10 +3986,15 @@ input:checked + .toggle-slider::before {
           <span class="eyebrow">How it works</span>
           <h2>From audit to <span class="serif grad-text">live system</span>, step by step.</h2>
           <p class="sec-sub">Our five-step deployment framework takes you from first call to a live, monitored system.</p>
+          <div id="sticky-step-label" class="sticky-label">Mapping bottlenecks</div>
         </div>
 
-        <div class="steps">
-          <div class="step rev">
+        <div class="steps" id="workflowSteps">
+          <div class="workflow-line">
+            <div class="workflow-line-fill" id="workflowLineFill"></div>
+          </div>
+          
+          <div class="step step-node is-active" data-label="Mapping bottlenecks">
             <div class="step-img">
               <img src="step-1-audit.webp" width="600" height="600" loading="eager" decoding="async" alt="Clipboard and magnifying glass icon" />
             </div>
@@ -3933,7 +4004,8 @@ input:checked + .toggle-slider::before {
               <p>A focused 30-minute diagnostic call where we map every manual task in your business and quantify what inefficiency costs you monthly.</p>
             </div>
           </div>
-          <div class="step rev">
+          
+          <div class="step step-node" data-label="Designing your system">
             <div class="step-img">
               <img src="step-2-blueprint.webp" width="600" height="600" loading="lazy" decoding="async" alt="Rolled blueprint showing a system flowchart" />
             </div>
@@ -3943,7 +4015,8 @@ input:checked + .toggle-slider::before {
               <p>We architect the complete system — what gets automated, what gets rebuilt, and how traffic routes. Fixed scope, fixed timeline, clear outcomes.</p>
             </div>
           </div>
-          <div class="step rev">
+          
+          <div class="step step-node" data-label="Intensive execution">
             <div class="step-img">
               <img src="step-3-build.webp" width="600" height="600" loading="lazy" decoding="async" alt="Isometric stack of glowing building blocks" />
             </div>
@@ -3953,7 +4026,8 @@ input:checked + .toggle-slider::before {
               <p>Two weeks of intensive execution. You get access to a private build dashboard with real-time progress updates daily.</p>
             </div>
           </div>
-          <div class="step rev">
+          
+          <div class="step step-node" data-label="Going live">
             <div class="step-img">
               <img src="step-4-launch.webp" width="600" height="600" loading="lazy" decoding="async" alt="Rocket launching upward" />
             </div>
@@ -3963,7 +4037,8 @@ input:checked + .toggle-slider::before {
               <p>We deploy, test, and fine-tune everything to ensure a smooth launch. You get a fully functional system — ready to scale.</p>
             </div>
           </div>
-          <div class="step rev">
+          
+          <div class="step step-node" data-label="Scaling performance">
             <div class="step-img">
               <img src="step-5-optimize.webp" width="600" height="600" loading="lazy" decoding="async" alt="Dashboard chart trending upward with a checkmark" />
             </div>
@@ -5953,6 +6028,70 @@ function showToast(message) {
       checkHashRoute();
     });
   }
+})();
+
+/* ==========================================================================
+   31. WORKFLOW SCROLL ANIMATION
+   ========================================================================== */
+(function initWorkflowAnimation(){
+  var stepsContainer = document.getElementById('workflowSteps');
+  var fillLine = document.getElementById('workflowLineFill');
+  var steps = document.querySelectorAll('.step-node');
+  var stickyLabel = document.getElementById('sticky-step-label');
+
+  if (!stepsContainer || !fillLine || !steps.length) return;
+
+  function updateWorkflow() {
+    var rect = stepsContainer.getBoundingClientRect();
+    var windowHeight = window.innerHeight;
+    
+    // Progress starts when the top of the steps container reaches halfway down the screen
+    var startOffset = windowHeight * 0.5;
+    
+    // Calculate progress (0 to 1)
+    var progress = (startOffset - rect.top) / rect.height;
+    progress = Math.max(0, Math.min(1, progress));
+    
+    // Animate the vertical line fill
+    fillLine.style.height = (progress * 100) + '%';
+    
+    // Determine the active step based on progress
+    var activeIndex = 0;
+    var stepSize = 1 / steps.length;
+    
+    for (var i = 0; i < steps.length; i++) {
+      var stepThreshold = i * stepSize;
+      if (progress >= stepThreshold - 0.05) {
+        activeIndex = i;
+      }
+    }
+    
+    // Apply active styles to steps
+    steps.forEach(function(step, idx) {
+      if (idx === activeIndex) {
+        step.classList.add('is-active');
+      } else {
+        step.classList.remove('is-active');
+      }
+    });
+
+    // Update the sticky label text with a fade transition
+    if (stickyLabel) {
+      var newLabel = steps[activeIndex].getAttribute('data-label');
+      if (stickyLabel.textContent !== newLabel) {
+        stickyLabel.classList.remove('visible');
+        setTimeout(function() {
+          stickyLabel.textContent = newLabel;
+          stickyLabel.classList.add('visible');
+        }, 150);
+      } else if (!stickyLabel.classList.contains('visible') && progress > 0) {
+        stickyLabel.classList.add('visible');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', updateWorkflow, { passive: true });
+  updateWorkflow();
 })();
 </script>
 
